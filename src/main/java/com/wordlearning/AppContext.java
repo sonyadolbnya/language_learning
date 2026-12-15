@@ -63,67 +63,67 @@ public final class AppContext {
     }
 
     /** @return база даних */
-    public Database database() {
+    public Database getDatabase() {
         return database;
     }
 
     /** @return годинник */
-    public Clock clock() {
+    public Clock getClock() {
         return clock;
     }
 
     /** @return DAO слів */
-    public WordDao wordDao() {
+    public WordDao getWordDao() {
         return wordDao;
     }
 
     /** @return DAO прогресу слів */
-    public ProgressDao progressDao() {
+    public ProgressDao getProgressDao() {
         return progressDao;
     }
 
     /** @return DAO сесій */
-    public SessionDao sessionDao() {
+    public SessionDao getSessionDao() {
         return sessionDao;
     }
 
     /** @return DAO напрямків */
-    public DirectionDao directionDao() {
+    public DirectionDao getDirectionDao() {
         return directionDao;
     }
 
     /** @return DAO профілю */
-    public ProfileDao profileDao() {
+    public ProfileDao getProfileDao() {
         return profileDao;
     }
 
     /** @return DAO трофеїв */
-    public TrophyDao trophyDao() {
+    public TrophyDao getTrophyDao() {
         return trophyDao;
     }
 
     /** @return шина подій */
-    public AppEvents events() {
+    public AppEvents getEvents() {
         return events;
     }
 
     /** @return сервіс профілю */
-    public ProfileService profileService() {
+    public ProfileService getProfileService() {
         return profileService;
     }
 
     /** @return сервіс рівнів */
-    public LevelService levelService() {
+    public LevelService getLevelService() {
         return levelService;
     }
 
     /** @return сервіс статистики */
-    public StatsService statsService() {
+    public StatsService getStatsService() {
         return statsService;
     }
 
     /** @return сервіс навчання */
-    public LearningService learningService() {
+    public LearningService getLearningService() {
         return learningService;
     }
 }

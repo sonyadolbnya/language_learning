@@ -15,18 +15,18 @@ class AppContextTest {
     void contextWiresServices() {
         Clock clock = Clock.fixed(Instant.parse("2026-12-15T10:00:00Z"), ZoneId.of("UTC"));
         AppContext ctx = AppContext.create(TestSupport.freshDb(), clock, new Random(1));
-        assertNotNull(ctx.database());
-        assertNotNull(ctx.clock());
-        assertNotNull(ctx.wordDao());
-        assertNotNull(ctx.progressDao());
-        assertNotNull(ctx.sessionDao());
-        assertNotNull(ctx.directionDao());
-        assertNotNull(ctx.profileDao());
-        assertNotNull(ctx.trophyDao());
-        assertNotNull(ctx.events());
-        assertNotNull(ctx.profileService());
-        assertNotNull(ctx.levelService());
-        assertNotNull(ctx.statsService());
-        assertNotNull(ctx.learningService());
+        assertNotNull(ctx.getDatabase());
+        assertNotNull(ctx.getClock());
+        assertNotNull(ctx.getWordDao());
+        assertNotNull(ctx.getProgressDao());
+        assertNotNull(ctx.getSessionDao());
+        assertNotNull(ctx.getDirectionDao());
+        assertNotNull(ctx.getProfileDao());
+        assertNotNull(ctx.getTrophyDao());
+        assertNotNull(ctx.getEvents());
+        assertNotNull(ctx.getProfileService());
+        assertNotNull(ctx.getLevelService());
+        assertNotNull(ctx.getStatsService());
+        assertNotNull(ctx.getLearningService());
     }
 }

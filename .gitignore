@@ -2,7 +2,10 @@
 .DS_Store
 
 # Maven build output
-target/
+/target/
 
 # Local SQLite database created at runtime
-data/
+/data/
+
+# Claude Code worktrees
+/.claude/worktrees/

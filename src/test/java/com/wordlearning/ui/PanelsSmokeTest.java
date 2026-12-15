@@ -64,6 +64,62 @@ class PanelsSmokeTest {
         assertEquals(2, boxes.stream().filter(javax.swing.JCheckBox::isSelected).count());
     }
 
+    @Test
+    void statsPanelBuilds() {
+        var ctx = AppContext.create(TestSupport.freshDb(), clock, new Random(1));
+        TestSupport.seed(ctx.getDatabase());
+        ctx.getProfileService().createProfile("Ann", 20, UiLanguage.UK, Language.UK, Language.EN,
+                Set.of(Direction.TRAVEL, Direction.FUN));
+        var panel = new StatsPanel(ctx);
+        assertEquals(1, countComponents(panel, BarChartPanel.class));
+        var tables = new java.util.ArrayList<javax.swing.JTable>();
+        collectTables(panel, tables);
+        assertEquals(1, tables.size());
+        assertEquals(6, tables.get(0).getRowCount());
+        panel.refresh();
+    }
+
+    @Test
+    void barChartPaintsAllZerosWithoutError() {
+        var data = new java.util.LinkedHashMap<java.time.LocalDate, Integer>();
+        for (int i = 0; i < 7; i++) {
+            data.put(java.time.LocalDate.of(2026, 12, 9 + i), 0);
+        }
+        paintChart(new BarChartPanel(data), 400, 200);
+    }
+
+    @Test
+    void barChartPaintsDataAndTinySize() {
+        var data = new java.util.LinkedHashMap<java.time.LocalDate, Integer>();
+        for (int i = 0; i < 7; i++) {
+            data.put(java.time.LocalDate.of(2026, 12, 9 + i), i * 3);
+        }
+        var chart = new BarChartPanel(data);
+        paintChart(chart, 400, 200);
+        paintChart(chart, 20, 20);
+        chart.setData(new java.util.LinkedHashMap<>());
+        paintChart(chart, 400, 200);
+    }
+
+    private static void paintChart(BarChartPanel chart, int w, int h) {
+        chart.setSize(w, h);
+        var img = new java.awt.image.BufferedImage(w, h, java.awt.image.BufferedImage.TYPE_INT_RGB);
+        var g = img.createGraphics();
+        chart.paint(g);
+        g.dispose();
+    }
+
+    private static void collectTables(Container c, java.util.List<javax.swing.JTable> out) {
+        for (Component child : c.getComponents()) {
+            if (child instanceof javax.swing.JTable t) {
+                out.add(t);
+            }
+            if (child instanceof Container sub) {
+                collectTables(sub, out);
+            }
+        }
+    }
+
     private static void collect(Container c, java.util.List<javax.swing.JCheckBox> out) {
         for (Component child : c.getComponents()) {
             if (child instanceof javax.swing.JCheckBox b) {

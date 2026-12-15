@@ -5,11 +5,8 @@ import com.wordlearning.model.Direction;
 import com.wordlearning.model.trophy.Trophy;
 import com.wordlearning.service.AppListener;
 
-import javax.swing.BorderFactory;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JTabbedPane;
-import javax.swing.SwingConstants;
 import java.awt.Dimension;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -21,6 +18,7 @@ public class MainFrame extends JFrame implements AppListener {
     private final AppContext ctx;
     private final HomePanel homePanel;
     private final TrophiesPanel trophiesPanel;
+    private final StatsPanel statsPanel;
     private final ProfilePanel profilePanel;
 
     /**
@@ -33,12 +31,13 @@ public class MainFrame extends JFrame implements AppListener {
         this.ctx = ctx;
         this.homePanel = new HomePanel(ctx, this::startLearning);
         this.trophiesPanel = new TrophiesPanel(ctx);
+        this.statsPanel = new StatsPanel(ctx);
         this.profilePanel = new ProfilePanel(ctx, () -> recreate(ctx));
 
         JTabbedPane tabs = new JTabbedPane();
         tabs.addTab(I18n.t("nav.home"), homePanel);
         tabs.addTab(I18n.t("nav.trophies"), trophiesPanel);
-        tabs.addTab(I18n.t("nav.stats"), placeholder());
+        tabs.addTab(I18n.t("nav.stats"), statsPanel);
         tabs.addTab(I18n.t("nav.profile"), profilePanel);
         setContentPane(tabs);
 
@@ -55,12 +54,6 @@ public class MainFrame extends JFrame implements AppListener {
         });
         current = this;
         setVisible(true);
-    }
-
-    private static JLabel placeholder() {
-        JLabel label = new JLabel(I18n.t("nav.soon"), SwingConstants.CENTER);
-        label.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
-        return label;
     }
 
     /**
@@ -82,6 +75,7 @@ public class MainFrame extends JFrame implements AppListener {
     public void refreshAll() {
         homePanel.refresh();
         trophiesPanel.refresh();
+        statsPanel.refresh();
         profilePanel.refresh();
     }
 

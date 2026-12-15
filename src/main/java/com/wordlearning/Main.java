@@ -10,10 +10,10 @@ import com.wordlearning.ui.AppIcons;
 import com.wordlearning.ui.I18n;
 import com.wordlearning.ui.MainFrame;
 import com.wordlearning.ui.QuickStartDialog;
+import com.wordlearning.ui.Theme;
 
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
-import javax.swing.UIManager;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
@@ -34,6 +34,7 @@ public final class Main {
      * @param args аргументи командного рядка; {@code --demo} наповнює порожню базу демонстраційними даними
      */
     public static void main(String[] args) {
+        Theme.install();
         AppContext ctx;
         try {
             ctx = openContext(args);
@@ -44,11 +45,6 @@ public final class Main {
             return;
         }
 
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception ignored) {
-            // залишаємо стандартний вигляд, якщо системна тема недоступна
-        }
         SwingUtilities.invokeLater(() -> start(ctx));
     }
 

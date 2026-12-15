@@ -57,6 +57,7 @@ public class QuickStartDialog extends JDialog {
     private final Map<Direction, JCheckBox> directionBoxes = new EnumMap<>(Direction.class);
     private JPanel cards;
     private JLabel stepLabel;
+    private StepDots dots;
     private JButton backButton;
     private JButton nextButton;
 
@@ -67,6 +68,17 @@ public class QuickStartDialog extends JDialog {
      * @param onFinished дія після успішного збереження профілю
      */
     public QuickStartDialog(AppContext ctx, Runnable onFinished) {
+        this(ctx, onFinished, true);
+    }
+
+    /**
+     * Створює майстер.
+     *
+     * @param ctx        контейнер застосунку
+     * @param onFinished дія після успішного збереження профілю
+     * @param show       чи показати вікно одразу (без показу — для знімків екрана)
+     */
+    QuickStartDialog(AppContext ctx, Runnable onFinished, boolean show) {
         super((java.awt.Frame) null, I18n.t("app.title"), false);
         this.ctx = ctx;
         this.onFinished = onFinished;
@@ -80,9 +92,12 @@ public class QuickStartDialog extends JDialog {
         });
         AppIcons.installAppIcon(this);
         build();
-        setSize(560, 440);
+        setSize(600, 520);
+        setMinimumSize(new Dimension(540, 500));
         setLocationRelativeTo(null);
-        setVisible(true);
+        if (show) {
+            setVisible(true);
+        }
     }
 
     private void applyLanguageDefaults() {
@@ -96,48 +111,59 @@ public class QuickStartDialog extends JDialog {
         directionBoxes.clear();
 
         cards = new JPanel(new CardLayout());
+        cards.setOpaque(false);
         cards.add(stepLanguage(), "0");
         cards.add(stepAbout(), "1");
         cards.add(stepLanguages(), "2");
         cards.add(stepDirections(), "3");
         cards.add(new JPanel(new BorderLayout()), "4");
 
-        JLabel title = new JLabel(I18n.t("quick.title"));
-        title.setFont(title.getFont().deriveFont(Font.BOLD, 22f));
-        stepLabel = new JLabel();
-        stepLabel.setForeground(java.awt.Color.GRAY);
+        dots = new StepDots(STEPS);
+        stepLabel = Theme.label(" ", 12.5f, Font.PLAIN, Theme.TEXT_SECONDARY);
+        JPanel progressRow = new JPanel(new BorderLayout());
+        progressRow.setOpaque(false);
+        JPanel dotsHolder = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 5));
+        dotsHolder.setOpaque(false);
+        dotsHolder.add(dots);
+        progressRow.add(dotsHolder, BorderLayout.WEST);
+        progressRow.add(stepLabel, BorderLayout.EAST);
+        JLabel welcome = Theme.label(I18n.t("quick.title"), 13f, Font.BOLD, Theme.ACCENT_TEXT);
+        welcome.setBorder(BorderFactory.createEmptyBorder(18, 0, 2, 0));
         JPanel header = new JPanel(new BorderLayout());
-        header.add(title, BorderLayout.WEST);
-        header.add(stepLabel, BorderLayout.EAST);
-        header.setBorder(BorderFactory.createEmptyBorder(0, 0, 12, 0));
+        header.setOpaque(false);
+        header.add(progressRow, BorderLayout.NORTH);
+        header.add(welcome, BorderLayout.SOUTH);
 
-        backButton = new JButton(I18n.t("common.back"));
+        backButton = Theme.secondaryButton(I18n.t("common.back"));
         backButton.addActionListener(e -> goTo(step - 1));
-        nextButton = new JButton();
+        nextButton = Theme.primaryButton(" ");
         nextButton.addActionListener(e -> onNext());
-        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
-        buttons.setBorder(BorderFactory.createEmptyBorder(12, 0, 0, 0));
+        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
+        buttons.setOpaque(false);
+        buttons.setBorder(BorderFactory.createEmptyBorder(16, 0, 0, -10));
         buttons.add(backButton);
         buttons.add(nextButton);
 
         JPanel root = new JPanel(new BorderLayout());
-        root.setBorder(BorderFactory.createEmptyBorder(16, 20, 16, 20));
+        root.setBackground(Theme.CONTENT);
+        root.setBorder(BorderFactory.createEmptyBorder(22, 32, 22, 32));
         root.add(header, BorderLayout.NORTH);
         root.add(cards, BorderLayout.CENTER);
         root.add(buttons, BorderLayout.SOUTH);
         setContentPane(root);
+        getRootPane().setDefaultButton(nextButton);
         goTo(step);
     }
 
     private static JLabel heading(String key) {
-        JLabel l = new JLabel(I18n.t(key));
-        l.setFont(l.getFont().deriveFont(Font.BOLD, 16f));
+        JLabel l = Theme.title(I18n.t(key));
         l.setAlignmentX(LEFT_ALIGNMENT);
         return l;
     }
 
     private static JPanel column() {
         JPanel p = new JPanel();
+        p.setOpaque(false);
         p.setLayout(new BoxLayout(p, BoxLayout.Y_AXIS));
         return p;
     }
@@ -147,20 +173,29 @@ public class QuickStartDialog extends JDialog {
         return c;
     }
 
+    private static JLabel hint(String key) {
+        return left(Theme.secondary(I18n.t(key)));
+    }
+
     private JPanel stepLanguage() {
         JPanel p = column();
         p.add(heading("quick.step1.title"));
-        p.add(Box.createVerticalStrut(6));
-        p.add(left(new JLabel(I18n.t("quick.step1.hint"))));
-        p.add(Box.createVerticalStrut(12));
+        p.add(Box.createVerticalStrut(4));
+        p.add(hint("quick.step1.hint"));
+        p.add(Box.createVerticalStrut(18));
         ButtonGroup group = new ButtonGroup();
+        GroupBox box = new GroupBox();
         for (UiLanguage lang : UiLanguage.values()) {
             JRadioButton r = new JRadioButton(lang == UiLanguage.UK ? "Українська" : "English");
+            r.setFont(Theme.font(13.5f, Font.PLAIN));
+            r.setOpaque(false);
             r.setSelected(lang == uiLang);
             r.addActionListener(e -> changeUiLanguage(lang));
             group.add(r);
-            p.add(left(r));
+            r.setBorder(BorderFactory.createEmptyBorder(10, 14, 10, 14));
+            box.addRow(r);
         }
+        p.add(box);
         return p;
     }
 
@@ -180,30 +215,25 @@ public class QuickStartDialog extends JDialog {
     private JPanel stepAbout() {
         JPanel p = column();
         p.add(heading("quick.step2.title"));
-        p.add(Box.createVerticalStrut(10));
-        p.add(left(new JLabel(I18n.t("quick.step2.name"))));
-        nameField = left(new JTextField(name, 24));
-        nameField.setMaximumSize(new Dimension(320, nameField.getPreferredSize().height));
-        p.add(nameField);
-        p.add(Box.createVerticalStrut(10));
-        p.add(left(new JLabel(I18n.t("quick.step2.age"))));
-        ageSpinner = left(new JSpinner(new SpinnerNumberModel(age, 6, 99, 1)));
-        ageSpinner.setMaximumSize(new Dimension(100, ageSpinner.getPreferredSize().height));
-        p.add(ageSpinner);
+        p.add(Box.createVerticalStrut(18));
+        nameField = new JTextField(name, 24);
+        nameField.setPreferredSize(new Dimension(240, nameField.getPreferredSize().height));
+        ageSpinner = new JSpinner(new SpinnerNumberModel(age, 6, 99, 1));
+        ageSpinner.setPreferredSize(new Dimension(90, ageSpinner.getPreferredSize().height));
+        GroupBox box = new GroupBox();
+        box.addRow(I18n.t("quick.step2.name"), nameField);
+        box.addRow(I18n.t("quick.step2.age"), ageSpinner);
+        p.add(box);
         return p;
     }
 
     private JPanel stepLanguages() {
         JPanel p = column();
         p.add(heading("quick.step3.title"));
-        p.add(Box.createVerticalStrut(10));
-        p.add(left(new JLabel(I18n.t("quick.step3.native"))));
-        nativeBox = left(new JComboBox<>(Language.values()));
+        p.add(Box.createVerticalStrut(18));
+        nativeBox = new JComboBox<>(Language.values());
         nativeBox.setSelectedItem(nativeLang);
-        p.add(nativeBox);
-        p.add(Box.createVerticalStrut(10));
-        p.add(left(new JLabel(I18n.t("quick.step3.target"))));
-        targetBox = left(new JComboBox<>(Language.values()));
+        targetBox = new JComboBox<>(Language.values());
         targetBox.setSelectedItem(targetLang);
         for (JComboBox<Language> box : java.util.List.of(nativeBox, targetBox)) {
             box.setRenderer(new javax.swing.DefaultListCellRenderer() {
@@ -214,39 +244,68 @@ public class QuickStartDialog extends JDialog {
                             value instanceof Language l ? l.nativeName() : value, index, selected, focus);
                 }
             });
-            box.setMaximumSize(new Dimension(260, box.getPreferredSize().height));
+            box.setPreferredSize(new Dimension(200, box.getPreferredSize().height));
         }
-        p.add(targetBox);
+        GroupBox group = new GroupBox();
+        group.addRow(I18n.t("quick.step3.native"), nativeBox);
+        group.addRow(I18n.t("quick.step3.target"), targetBox);
+        p.add(group);
         return p;
     }
 
     private JPanel stepDirections() {
         JPanel p = column();
         p.add(heading("quick.step4.title"));
-        p.add(Box.createVerticalStrut(6));
-        p.add(left(new JLabel(I18n.t("quick.step4.hint"))));
-        p.add(Box.createVerticalStrut(8));
+        p.add(Box.createVerticalStrut(4));
+        p.add(hint("quick.step4.hint"));
+        p.add(Box.createVerticalStrut(14));
+        GroupBox group = new GroupBox();
         for (Direction d : Direction.values()) {
-            JCheckBox box = new JCheckBox(I18n.t(d.i18nKey()), directions.contains(d));
+            JCheckBox box = SwitchIcon.switchBox();
+            box.setSelected(directions.contains(d));
+            box.getAccessibleContext().setAccessibleName(I18n.t(d.i18nKey()));
             directionBoxes.put(d, box);
-            p.add(left(box));
+            JLabel name = Theme.label(I18n.t(d.i18nKey()), 13.5f, Font.PLAIN, Theme.TEXT);
+            name.setIcon(AppIcons.direction(d, 22));
+            name.setIconTextGap(10);
+            JPanel row = new JPanel(new BorderLayout(12, 0));
+            row.add(name, BorderLayout.CENTER);
+            row.add(box, BorderLayout.EAST);
+            row.setBorder(BorderFactory.createEmptyBorder(5, 14, 5, 12));
+            row.addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override
+                public void mouseClicked(java.awt.event.MouseEvent e) {
+                    box.doClick();
+                }
+            });
+            group.addRow(row);
         }
+        p.add(group);
         return p;
     }
 
     private JPanel stepSummary() {
         JPanel p = column();
         p.add(heading("quick.step5.title"));
-        p.add(Box.createVerticalStrut(10));
-        p.add(left(new JLabel(I18n.t("quick.summary.name", name.trim()))));
-        p.add(left(new JLabel(I18n.t("quick.summary.age", age))));
-        p.add(left(new JLabel(I18n.t("quick.summary.ui", uiLang == UiLanguage.UK ? "Українська" : "English"))));
-        p.add(left(new JLabel(I18n.t("quick.summary.languages", nativeLang.nativeName(), targetLang.nativeName()))));
+        p.add(Box.createVerticalStrut(18));
         String dirs = EnumSet.copyOf(directions).stream()
                 .map(d -> I18n.t(d.i18nKey()))
                 .collect(Collectors.joining(", "));
-        p.add(left(new JLabel("<html>" + I18n.t("quick.summary.directions", dirs) + "</html>")));
+        GroupBox box = new GroupBox();
+        box.addRow(I18n.t("quick.step2.name"), value(name.trim()));
+        box.addRow(I18n.t("quick.step2.age"), value(String.valueOf(age)));
+        box.addRow(I18n.t("quick.step1.title"), value(uiLang == UiLanguage.UK ? "Українська" : "English"));
+        box.addRow(I18n.t("quick.step3.title"), value(nativeLang.nativeName() + " → " + targetLang.nativeName()));
+        box.addRow(I18n.t("quick.step4.title"), value("<html><div style='width:250px;text-align:right'>"
+                + dirs.replace("&", "&amp;").replace("<", "&lt;") + "</div></html>"));
+        p.add(box);
         return p;
+    }
+
+    private static JLabel value(String text) {
+        JLabel l = Theme.label(text, 13f, Font.PLAIN, Theme.TEXT_SECONDARY);
+        l.setHorizontalAlignment(JLabel.RIGHT);
+        return l;
     }
 
     /** Зчитує значення з компонентів поточного кроку в поля. */
@@ -277,6 +336,7 @@ public class QuickStartDialog extends JDialog {
         }
         ((CardLayout) cards.getLayout()).show(cards, String.valueOf(step));
         stepLabel.setText(I18n.t("quick.step", step + 1, STEPS));
+        dots.setCurrent(step);
         backButton.setEnabled(step > 0);
         nextButton.setText(I18n.t(step == STEPS - 1 ? "quick.start" : "common.next"));
         revalidate();
@@ -315,5 +375,53 @@ public class QuickStartDialog extends JDialog {
         }
         dispose();
         onFinished.run();
+    }
+
+    /** Індикатор кроків: крапки, поточний крок — видовжена синя «пігулка». */
+    private static final class StepDots extends javax.swing.JComponent {
+        private final int count;
+        private int current;
+
+        /**
+         * Створює індикатор.
+         *
+         * @param count кількість кроків
+         */
+        StepDots(int count) {
+            this.count = count;
+        }
+
+        /**
+         * Позначає поточний крок.
+         *
+         * @param current номер кроку з нуля
+         */
+        void setCurrent(int current) {
+            this.current = current;
+            repaint();
+        }
+
+        @Override
+        public Dimension getPreferredSize() {
+            return new Dimension(count * 8 + (count - 1) * 6 + 14, 8);
+        }
+
+        @Override
+        protected void paintComponent(java.awt.Graphics g) {
+            java.awt.Graphics2D g2 = (java.awt.Graphics2D) g.create();
+            try {
+                g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,
+                        java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+                int x = 0;
+                for (int i = 0; i < count; i++) {
+                    int w = i == current ? 22 : 8;
+                    g2.setColor(i <= current ? Theme.ACCENT : new java.awt.Color(0xD1D1D6));
+                    g2.fillRoundRect(x, 0, w, 8, 8, 8);
+                    x += w + 6;
+                }
+            } finally {
+                g2.dispose();
+            }
+        }
     }
 }

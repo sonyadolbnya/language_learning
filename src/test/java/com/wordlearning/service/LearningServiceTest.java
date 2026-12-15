@@ -203,4 +203,18 @@ class LearningServiceTest {
         assertEquals(1, count("SELECT count(*) FROM sessions WHERE id = ? AND finished_at IS NULL",
                 s.getSessionId()));
     }
+
+    @Test
+    void finishFiresProgressChanged() {
+        ActiveSession s = service.start(profile, DIR, ExerciseType.FLASHCARD);
+        AtomicInteger fired = new AtomicInteger();
+        events.addListener(new AppListener() {
+            @Override
+            public void onProgressChanged() {
+                fired.incrementAndGet();
+            }
+        });
+        service.finish(s);
+        assertEquals(1, fired.get());
+    }
 }

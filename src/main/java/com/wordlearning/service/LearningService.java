@@ -63,7 +63,7 @@ public class LearningService {
     }
 
     /**
-     * Підключає обчислення трофеїв після завершеної тренування.
+     * Підключає обчислення трофеїв після завершеного тренування.
      *
      * @param evaluator функція, що повертає нові трофеї за результатом
      */
@@ -124,7 +124,7 @@ public class LearningService {
      * @param profile профіль користувача
      * @param d       напрямок
      * @param mode    режим тренування
-     * @return активна тренування
+     * @return активне тренування
      */
     public ActiveSession start(UserProfile profile, Direction d, ExerciseType mode) {
         Language nativeLang = profile.getNativeLanguage();
@@ -142,12 +142,12 @@ public class LearningService {
     /**
      * Приймає відповідь на вправу й одразу зберігає її в БД.
      *
-     * @param s      активна тренування
+     * @param s      активне тренування
      * @param e      вправа
      * @param answer відповідь користувача
      * @return true, якщо відповідь правильна
      * @throws IllegalStateException    якщо на вправу вже відповідали
-     * @throws IllegalArgumentException якщо вправа не з цієї тренування
+     * @throws IllegalArgumentException якщо вправа не з цього тренування
      */
     public boolean answer(ActiveSession s, Exercise e, String answer) {
         if (!s.owns(e)) {
@@ -172,7 +172,7 @@ public class LearningService {
     /**
      * Завершує тренування: закриває сесію, перевіряє рівень і трофеї.
      *
-     * @param s активна тренування
+     * @param s активне тренування
      * @return підсумок тренування
      */
     public SessionOutcome finish(ActiveSession s) {
@@ -184,6 +184,7 @@ public class LearningService {
         unlocked.ifPresent(l -> events.fireLevelUnlocked(s.getDirection(), l));
         List<Trophy> trophies = trophyEvaluator.apply(result);
         trophies.forEach(events::fireTrophyEarned);
+        events.fireProgressChanged();
         return new SessionOutcome(result, unlocked, trophies);
     }
 

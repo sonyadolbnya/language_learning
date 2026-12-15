@@ -13,21 +13,24 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JProgressBar;
 import javax.swing.SwingUtilities;
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.awt.Window;
 
-/** Модальне вікно тренування: вправи по черзі, лічильник і прогрес. */
+/** Модальне вікно тренування: вправи по черзі, тонка смуга прогресу, лічильник і кнопка «Далі». */
 public class TrainingDialog extends JDialog {
     private final AppContext ctx;
     private final ActiveSession session;
     private final UserProfile profile;
-    private final JLabel counter = new JLabel();
-    private final JProgressBar progress = new JProgressBar();
-    private final JPanel body = new JPanel(new BorderLayout());
-    private final JButton next = new JButton(I18n.t("common.next"));
+    private final JLabel counter = Theme.label(" ", 12.5f, Font.PLAIN, Theme.TEXT_SECONDARY);
+    private final ProgressLine progress = new ProgressLine(6);
+    private final JPanel body = new JPanel(new GridBagLayout());
+    private final JButton next = Theme.primaryButton(I18n.t("common.next"));
     private int index;
     private boolean answered;
     private ExerciseView current;
@@ -48,20 +51,41 @@ public class TrainingDialog extends JDialog {
 
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         progress.setMaximum(session.getExercises().size());
-        JPanel top = new JPanel(new BorderLayout(0, 6));
-        top.setBorder(BorderFactory.createEmptyBorder(12, 16, 0, 16));
-        top.add(counter, BorderLayout.NORTH);
+        JLabel heading = Theme.label(I18n.t(d.i18nKey()) + "  ·  " + I18n.t(mode.i18nKey()),
+                12.5f, Font.BOLD, Theme.TEXT_SECONDARY);
+        JPanel labels = new JPanel(new BorderLayout());
+        labels.setOpaque(false);
+        labels.add(heading, BorderLayout.WEST);
+        labels.add(counter, BorderLayout.EAST);
+        JPanel top = new JPanel(new BorderLayout(0, 8));
+        top.setOpaque(false);
+        top.add(labels, BorderLayout.NORTH);
         top.add(progress, BorderLayout.SOUTH);
+
+        body.setOpaque(false);
+        body.setBorder(BorderFactory.createEmptyBorder(16, 0, 12, 0));
 
         next.setVisible(false);
         next.addActionListener(e -> advance());
-        JPanel south = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        JPanel south = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0)) {
+            @Override
+            public Dimension getPreferredSize() {
+                // місце під «Далі» є завжди, тож вправа не зсувається, коли кнопка з'являється
+                return new Dimension(super.getPreferredSize().width, next.getPreferredSize().height);
+            }
+        };
+        south.setOpaque(false);
         south.add(next);
 
-        add(top, BorderLayout.NORTH);
-        add(body, BorderLayout.CENTER);
-        add(south, BorderLayout.SOUTH);
-        setSize(560, 440);
+        JPanel root = new JPanel(new BorderLayout());
+        root.setBackground(Theme.CONTENT);
+        root.setBorder(BorderFactory.createEmptyBorder(20, 28, 20, 28));
+        root.add(top, BorderLayout.NORTH);
+        root.add(body, BorderLayout.CENTER);
+        root.add(south, BorderLayout.SOUTH);
+        setContentPane(root);
+        setSize(620, 580);
+        setMinimumSize(new Dimension(540, 540));
         setLocationRelativeTo(owner);
         showExercise(0);
     }
@@ -98,7 +122,12 @@ public class TrainingDialog extends JDialog {
             next.requestFocusInWindow();
         });
         body.removeAll();
-        body.add(current.component(), BorderLayout.CENTER);
+        // вправа стоїть посередині вікна по висоті й займає всю ширину
+        GridBagConstraints c = new GridBagConstraints();
+        c.weightx = 1;
+        c.weighty = 1;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        body.add(current.component(), c);
         body.revalidate();
         body.repaint();
         if (current instanceof TypingView typing) {
@@ -138,5 +167,14 @@ public class TrainingDialog extends JDialog {
      */
     ExerciseView currentView() {
         return current;
+    }
+
+    /**
+     * Повертає поточну вправу (для тестів і знімків екрана).
+     *
+     * @return поточна вправа
+     */
+    Exercise currentExercise() {
+        return session.getExercises().get(index);
     }
 }

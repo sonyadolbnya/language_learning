@@ -2,25 +2,22 @@ package com.wordlearning.ui;
 
 import com.wordlearning.model.exercise.MultipleChoiceExercise;
 
-import javax.swing.BorderFactory;
-import javax.swing.JButton;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.function.Consumer;
 
-/** Подання тесту: слово і кнопки з варіантами перекладу. */
+/** Подання тесту: слово на картці і список великих кнопок з варіантами перекладу. */
 public class MultipleChoiceView implements ExerciseView {
-    private final JPanel root = new JPanel(new BorderLayout(0, 16));
+    private final JPanel root = new JPanel();
     private final JLabel feedback = ViewStyle.feedbackLabel();
-    private final List<JButton> optionButtons = new ArrayList<>();
-    private final Map<JButton, JPanel> frames = new HashMap<>();
+    private final List<ChoiceButton> optionButtons = new ArrayList<>();
     private Consumer<String> listener = a -> { };
     private String chosen;
 
@@ -30,23 +27,25 @@ public class MultipleChoiceView implements ExerciseView {
      * @param exercise тестова вправа
      */
     public MultipleChoiceView(MultipleChoiceExercise exercise) {
-        root.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
-        JPanel options = new JPanel(new GridLayout(0, 1, 0, 4));
+        root.setOpaque(false);
+        root.setLayout(new BoxLayout(root, BoxLayout.Y_AXIS));
+        JPanel options = new JPanel(new GridLayout(0, 1, 0, 10));
+        options.setOpaque(false);
         for (String option : exercise.getOptions()) {
-            JButton b = new JButton(option);
+            ChoiceButton b = new ChoiceButton(option, 15f, 46);
             b.addActionListener(e -> choose(option));
-            // кнопку обгортає панель: її фон показує підсвітку, бо системний вигляд кнопки колір ігнорує
-            JPanel frame = new JPanel(new BorderLayout());
-            frame.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
-            frame.setOpaque(false);
-            frame.add(b, BorderLayout.CENTER);
-            frames.put(b, frame);
             optionButtons.add(b);
-            options.add(frame);
+            options.add(b);
         }
-        root.add(ViewStyle.promptLabel(exercise.getPrompt()), BorderLayout.NORTH);
-        root.add(options, BorderLayout.CENTER);
-        root.add(feedback, BorderLayout.SOUTH);
+        options.setAlignmentX(JComponent.CENTER_ALIGNMENT);
+        options.setMaximumSize(new Dimension(Integer.MAX_VALUE, options.getPreferredSize().height));
+
+        root.add(ViewStyle.promptCard(110, ViewStyle.promptLabel(exercise.getPrompt())));
+        root.add(Box.createVerticalStrut(18));
+        root.add(options);
+        root.add(Box.createVerticalStrut(16));
+        root.add(ViewStyle.feedbackRow(feedback));
+        root.add(Box.createVerticalGlue());
     }
 
     private void choose(String option) {
@@ -70,20 +69,13 @@ public class MultipleChoiceView implements ExerciseView {
 
     @Override
     public void showFeedback(boolean correct, String correctAnswer) {
-        for (JButton b : optionButtons) {
+        for (ChoiceButton b : optionButtons) {
             if (b.getText().equals(correctAnswer)) {
-                highlight(b, ViewStyle.GOOD_BG);
+                b.setMark(ChoiceButton.Mark.CORRECT);
             } else if (b.getText().equals(chosen)) {
-                highlight(b, ViewStyle.BAD_BG);
+                b.setMark(ChoiceButton.Mark.WRONG);
             }
         }
         ViewStyle.showResultOnly(feedback, correct);
-    }
-
-    private void highlight(JButton b, java.awt.Color color) {
-        JPanel frame = frames.get(b);
-        frame.setOpaque(true);
-        frame.setBackground(color);
-        frame.repaint();
     }
 }

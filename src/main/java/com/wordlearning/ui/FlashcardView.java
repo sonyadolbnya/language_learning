@@ -4,30 +4,29 @@ import com.wordlearning.model.exercise.Exercise;
 import com.wordlearning.model.exercise.FlashcardExercise;
 
 import javax.swing.AbstractAction;
-import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
-import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.KeyStroke;
-import javax.swing.SwingConstants;
-import java.awt.BorderLayout;
-import java.awt.FlowLayout;
+import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.util.function.Consumer;
 
-/** Подання картки: слово, кнопка «Показати переклад», потім «Знаю» / «Не знаю». */
+/** Подання картки: слово на великій картці, кнопка «Показати переклад», потім «Не знаю» / «Знаю». */
 public class FlashcardView implements ExerciseView {
-    private final JPanel root = new JPanel(new BorderLayout(0, 16));
-    private final JLabel translation = new JLabel(" ", SwingConstants.CENTER);
-    private final JButton flip = new JButton(I18n.t("train.flip"));
-    private final JButton know = new JButton(I18n.t("train.know"));
-    private final JButton dontKnow = new JButton(I18n.t("train.dontKnow"));
-    private final JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 0));
+    private static final int BUTTON_HEIGHT = 54;
+
+    private final JPanel root = new JPanel();
+    private final JLabel translation = Theme.centered(" ", 24f, Font.PLAIN, Theme.ACCENT_TEXT);
+    private final ChoiceButton flip = new ChoiceButton(I18n.t("train.flip"), 16f, BUTTON_HEIGHT);
+    private final ChoiceButton know = new ChoiceButton(I18n.t("train.know"), 16f, BUTTON_HEIGHT);
+    private final ChoiceButton dontKnow = new ChoiceButton(I18n.t("train.dontKnow"), 16f, BUTTON_HEIGHT);
+    private final JPanel buttons = new JPanel(new GridLayout(1, 1, 12, 0));
     private final String correctAnswer;
     private boolean flipped;
     private boolean answered;
@@ -39,23 +38,13 @@ public class FlashcardView implements ExerciseView {
      * @param exercise вправа-картка
      */
     public FlashcardView(Exercise exercise) {
-        root.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
-        translation.setFont(translation.getFont().deriveFont(Font.PLAIN, 24f));
-        translation.setVisible(false);
-
-        JPanel center = new JPanel();
-        center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
-        JLabel prompt = ViewStyle.promptLabel(exercise.getPrompt());
-        for (JLabel l : new JLabel[]{prompt, translation}) {
-            l.setAlignmentX(JComponent.CENTER_ALIGNMENT);
-        }
-        center.add(Box.createVerticalGlue());
-        center.add(prompt);
-        center.add(Box.createVerticalStrut(14));
-        center.add(translation);
-        center.add(Box.createVerticalGlue());
-
+        root.setOpaque(false);
+        root.setLayout(new BoxLayout(root, BoxLayout.Y_AXIS));
         this.correctAnswer = exercise.getCorrectAnswer();
+
+        buttons.setOpaque(false);
+        buttons.setAlignmentX(JComponent.CENTER_ALIGNMENT);
+        buttons.setMaximumSize(new Dimension(Integer.MAX_VALUE, BUTTON_HEIGHT));
         flip.addActionListener(e -> flip());
         know.addActionListener(e -> markKnown());
         dontKnow.addActionListener(e -> markUnknown());
@@ -66,8 +55,11 @@ public class FlashcardView implements ExerciseView {
         bindKey(KeyEvent.VK_RIGHT, 0, this::markKnown);
         bindKey(KeyEvent.VK_2, 0, this::markKnown);
 
-        root.add(center, BorderLayout.CENTER);
-        root.add(buttons, BorderLayout.SOUTH);
+        translation.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 0, 0, 0));
+        root.add(ViewStyle.promptCard(250, ViewStyle.promptLabel(exercise.getPrompt()), translation));
+        root.add(Box.createVerticalStrut(22));
+        root.add(buttons);
+        root.add(Box.createVerticalGlue());
     }
 
     private void bindKey(int keyCode, int modifiers, Runnable action) {
@@ -88,8 +80,8 @@ public class FlashcardView implements ExerciseView {
         }
         flipped = true;
         translation.setText(correctAnswer);
-        translation.setVisible(true);
         buttons.removeAll();
+        ((GridLayout) buttons.getLayout()).setColumns(2);
         buttons.add(dontKnow);
         buttons.add(know);
         buttons.revalidate();

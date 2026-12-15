@@ -7,11 +7,17 @@ public class WordProgress {
     /** Максимальний номер коробки; слово в ній вважається вивченим. */
     public static final int MAX_BOX = 3;
 
+    /** Ідентифікатор слова. */
     private final long wordId;
+    /** Мова, що вивчається. */
     private final Language language;
+    /** Поточний номер коробки (0..{@link #MAX_BOX}). */
     private int box;
+    /** Кількість правильних відповідей. */
     private int correctCount;
+    /** Кількість помилок. */
     private int wrongCount;
+    /** Час останнього повторення або null. */
     private LocalDateTime lastReviewedAt;
 
     /**

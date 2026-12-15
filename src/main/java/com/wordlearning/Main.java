@@ -31,7 +31,8 @@ public final class Main {
     /**
      * Запускає застосунок.
      *
-     * @param args аргументи командного рядка; {@code --demo} наповнює порожню базу демонстраційними даними
+     * @param args аргументи командного рядка;
+     *             {@code --demo} наповнює порожню базу демонстраційними даними
      */
     public static void main(String[] args) {
         Theme.install();

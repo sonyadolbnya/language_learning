@@ -11,8 +11,10 @@ import java.util.Set;
 
 /** Фабрика, що створює вправи за типом. */
 public class ExerciseFactory {
+    /** Кількість неправильних варіантів у тесті з вибором відповіді. */
     private static final int DISTRACTORS = 3;
 
+    /** Генератор випадкових чисел для перемішування та вибору варіантів. */
     private final Random random;
 
     /**
@@ -38,7 +40,7 @@ public class ExerciseFactory {
      *
      * @param type           тип вправи
      * @param word           слово
-     * @param directionWords усі слова напрямку (джерело дистракторів)
+     * @param directionWords усі слова напряму (джерело дистракторів)
      * @param nativeLang     рідна мова
      * @param targetLang     мова вивчення
      * @return створена вправа

@@ -29,15 +29,24 @@ import java.util.function.Function;
 
 /** Сервіс навчання: підбір слів, проведення тренування та його завершення. */
 public class LearningService {
+    /** Максимум незасвоєних слів поточного рівня, які беруться на першому кроці підбору. */
     private static final int FIRST_STEP_LIMIT = 8;
 
+    /** Доступ до слів. */
     private final WordDao wordDao;
+    /** Доступ до прогресу. */
     private final ProgressDao progressDao;
+    /** Доступ до сесій і відповідей. */
     private final SessionDao sessionDao;
+    /** Сервіс рівнів. */
     private final LevelService levelService;
+    /** Шина подій застосунку. */
     private final AppEvents events;
+    /** Фабрика вправ. */
     private final ExerciseFactory factory;
+    /** Годинник для часу сесій і відповідей. */
     private final Clock clock;
+    /** Обчислення трофеїв після тренування; за замовчуванням трофеї не видаються. */
     private Function<SessionResult, List<Trophy>> trophyEvaluator = r -> List.of();
 
     /**
@@ -72,10 +81,10 @@ public class LearningService {
     }
 
     /**
-     * Підбирає рівно 10 слів для тренування (спека 5.5) і перемішує їх.
+     * Підбирає рівно 10 слів для тренування і перемішує їх.
      *
-     * @param target вивчувана мова
-     * @param d      напрямок
+     * @param target мова вивчення
+     * @param d      напрям
      * @return 10 слів у випадковому порядку
      */
     public List<Word> selectWords(Language target, Direction d) {
@@ -122,7 +131,7 @@ public class LearningService {
      * Починає тренування: створює сесію в БД і вправи.
      *
      * @param profile профіль користувача
-     * @param d       напрямок
+     * @param d       напрям
      * @param mode    режим тренування
      * @return активне тренування
      */

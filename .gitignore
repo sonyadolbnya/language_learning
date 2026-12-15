@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Maven build output
+target/
+
+# Local SQLite database created at runtime
+data/

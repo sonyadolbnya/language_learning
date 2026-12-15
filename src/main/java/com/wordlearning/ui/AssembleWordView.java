@@ -46,7 +46,10 @@ public class AssembleWordView implements ExerciseView {
         root.setLayout(new BoxLayout(root, BoxLayout.Y_AXIS));
         root.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
 
-        JPanel slotPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 4, 0));
+        // сітка переносить довгі фрази на кілька рядків; пробіли й апострофи лишаються нерухомими клітинками
+        JPanel slotGrid = new JPanel(new GridLayout(0, Math.max(1, Math.min(reference.length(), 12)), 3, 6));
+        JPanel slotPanel = new JPanel(new java.awt.GridBagLayout());
+        slotPanel.add(slotGrid);
         for (int i = 0; i < reference.length(); i++) {
             JLabel slot = new JLabel(" ", SwingConstants.CENTER);
             slot.setFont(slot.getFont().deriveFont(Font.BOLD, 22f));
@@ -61,14 +64,14 @@ public class AssembleWordView implements ExerciseView {
                 slot.setBorder(BorderFactory.createMatteBorder(0, 0, 2, 0, Color.GRAY));
             }
             slots.add(slot);
-            slotPanel.add(slot);
+            slotGrid.add(slot);
         }
 
         // сітка замість потокового розташування: потокове не переносить рядки всередині BoxLayout
         int count = exercise.getShuffledLetters().size();
         int columns = Math.max(1, Math.min(count, 6));
         JPanel tileGrid = new JPanel(new GridLayout(0, columns, 6, 6));
-        JPanel tilePanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
+        JPanel tilePanel = new JPanel(new java.awt.GridBagLayout());
         tilePanel.add(tileGrid);
         for (char letter : exercise.getShuffledLetters()) {
             JButton tile = new JButton(String.valueOf(letter));

@@ -41,14 +41,14 @@ class TrophyCard extends JPanel {
                 BorderFactory.createEmptyBorder(12, 10, 12, 10)));
 
         JComponent badge = new Badge(earned);
-        JLabel name = new JLabel("<html><body style='width:140px;text-align:center'>"
+        JLabel name = new JLabel("<html><body style='width:100px;text-align:center'>"
                 + escape(I18n.t(trophy.nameKey())) + "</body></html>", JLabel.CENTER);
         name.setFont(name.getFont().deriveFont(Font.BOLD, 14f));
         name.setForeground(earned ? Color.BLACK : LOCKED_FG);
         String detailText = earned
                 ? I18n.t("trophies.earned", DATE.format(earnedAt))
                 : I18n.t(trophy.conditionKey());
-        JLabel detail = new JLabel("<html><body style='width:140px;text-align:center'>" + escape(detailText) + "</body></html>",
+        JLabel detail = new JLabel("<html><body style='width:100px;text-align:center'>" + escape(detailText) + "</body></html>",
                 JLabel.CENTER);
         detail.setFont(detail.getFont().deriveFont(12f));
         detail.setForeground(earned ? GOLD_DARK : LOCKED_FG);

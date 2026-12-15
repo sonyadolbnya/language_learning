@@ -8,9 +8,12 @@ import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.Scrollable;
 import java.awt.BorderLayout;
 import java.awt.Font;
+import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.Rectangle;
 import java.time.LocalDateTime;
 import java.util.Map;
 
@@ -45,7 +48,7 @@ public class TrophiesPanel extends JPanel {
         for (Trophy t : TrophyCatalog.all()) {
             grid.add(new TrophyCard(t, earned.get(t.getCode())));
         }
-        JPanel holder = new JPanel(new BorderLayout());
+        JPanel holder = new WidthTrackingPanel();
         holder.add(grid, BorderLayout.NORTH);
         JScrollPane scroll = new JScrollPane(holder);
         scroll.setBorder(null);
@@ -56,5 +59,37 @@ public class TrophiesPanel extends JPanel {
         add(scroll, BorderLayout.CENTER);
         revalidate();
         repaint();
+    }
+
+    /** Панель для прокрутки, яка завжди має ширину видимої області (горизонтальної прокрутки немає). */
+    private static final class WidthTrackingPanel extends JPanel implements Scrollable {
+        WidthTrackingPanel() {
+            super(new BorderLayout());
+        }
+
+        @Override
+        public Dimension getPreferredScrollableViewportSize() {
+            return getPreferredSize();
+        }
+
+        @Override
+        public int getScrollableUnitIncrement(Rectangle visibleRect, int orientation, int direction) {
+            return 16;
+        }
+
+        @Override
+        public int getScrollableBlockIncrement(Rectangle visibleRect, int orientation, int direction) {
+            return visibleRect.height;
+        }
+
+        @Override
+        public boolean getScrollableTracksViewportWidth() {
+            return true;
+        }
+
+        @Override
+        public boolean getScrollableTracksViewportHeight() {
+            return false;
+        }
     }
 }

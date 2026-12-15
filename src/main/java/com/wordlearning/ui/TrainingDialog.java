@@ -29,6 +29,7 @@ public class TrainingDialog extends JDialog {
     private final JPanel body = new JPanel(new BorderLayout());
     private final JButton next = new JButton(I18n.t("common.next"));
     private int index;
+    private boolean answered;
     private ExerciseView current;
 
     /**
@@ -60,26 +61,34 @@ public class TrainingDialog extends JDialog {
         add(top, BorderLayout.NORTH);
         add(body, BorderLayout.CENTER);
         add(south, BorderLayout.SOUTH);
-        getRootPane().setDefaultButton(next);
         setSize(560, 440);
         setLocationRelativeTo(owner);
-        show(0);
+        showExercise(0);
     }
 
-    private void show(int i) {
+    private void showExercise(int i) {
         index = i;
+        answered = false;
         Exercise ex = session.getExercises().get(i);
         int total = session.getExercises().size();
         counter.setText(I18n.t("train.counter", i + 1, total));
         progress.setValue(i);
         next.setVisible(false);
+        next.setEnabled(false);
+        getRootPane().setDefaultButton(null);
         next.setText(i == total - 1 ? I18n.t("train.finish") : I18n.t("common.next"));
 
         current = ExerciseViewFactory.create(ex);
         current.onAnswer(answer -> {
+            if (answered) {
+                return;
+            }
+            answered = true;
             boolean correct = ctx.getLearningService().answer(session, ex, answer);
             current.showFeedback(correct, ex.getCorrectAnswer());
             next.setVisible(true);
+            next.setEnabled(true);
+            getRootPane().setDefaultButton(next);
             next.requestFocusInWindow();
         });
         body.removeAll();
@@ -91,9 +100,13 @@ public class TrainingDialog extends JDialog {
         }
     }
 
-    private void advance() {
+    /** Переходить до наступної вправи або завершує тренування; нічого не робить, доки на вправу не відповіли. */
+    void advance() {
+        if (!answered) {
+            return;
+        }
         if (index + 1 < session.getExercises().size()) {
-            show(index + 1);
+            showExercise(index + 1);
             return;
         }
         progress.setValue(session.getExercises().size());
@@ -101,5 +114,14 @@ public class TrainingDialog extends JDialog {
         Window owner = getOwner();
         dispose();
         SessionResultDialog.show(owner, outcome, profile.getNativeLanguage(), profile.getTargetLanguage());
+    }
+
+    /**
+     * Повертає номер поточної вправи (з нуля).
+     *
+     * @return індекс поточної вправи
+     */
+    int currentIndex() {
+        return index;
     }
 }

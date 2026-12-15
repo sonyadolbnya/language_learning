@@ -18,6 +18,6 @@ public final class UiErrors {
      */
     public static void show(Component parent, ValidationException e) {
         JOptionPane.showMessageDialog(parent, I18n.t(e.getMessageKey()),
-                I18n.t("error.title"), JOptionPane.ERROR_MESSAGE);
+                I18n.t("error.title"), JOptionPane.ERROR_MESSAGE, AppIcons.error(48));
     }
 }

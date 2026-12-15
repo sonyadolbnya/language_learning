@@ -41,7 +41,8 @@ public class MainFrame extends JFrame implements AppListener {
         tabs.addTab(I18n.t("nav.profile"), profilePanel);
         setContentPane(tabs);
 
-        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        AppIcons.installAppIcon(this);
         setMinimumSize(new Dimension(760, 540));
         setSize(900, 620);
         setLocationRelativeTo(null);

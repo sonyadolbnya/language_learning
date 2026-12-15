@@ -90,10 +90,10 @@ public final class SessionResultDialog {
 
         o.unlockedLevel().ifPresent(level -> JOptionPane.showMessageDialog(owner,
                 I18n.t("result.level.msg", I18n.t(level.i18nKey())),
-                I18n.t("result.level.title"), JOptionPane.INFORMATION_MESSAGE));
+                I18n.t("result.level.title"), JOptionPane.INFORMATION_MESSAGE, AppIcons.star(48)));
         for (Trophy t : o.newTrophies()) {
-            JOptionPane.showMessageDialog(owner, I18n.t(t.nameKey()) + "\n" + I18n.t(t.conditionKey()),
-                    I18n.t("result.trophy.title"), JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(owner, I18n.t("result.trophy.msg", I18n.t(t.nameKey())),
+                    I18n.t("result.trophy.title"), JOptionPane.INFORMATION_MESSAGE, AppIcons.star(48));
         }
     }
 }

@@ -76,4 +76,17 @@ class I18nTest {
         assertEquals(UiLanguage.EN, I18n.getLanguage());
         assertEquals("Travel", I18n.t("direction.TRAVEL"));
     }
+
+    @Test
+    void doubledApostropheOnlyInValuesWithArguments() throws IOException {
+        for (String lang : new String[] {"uk", "en"}) {
+            Properties p = load(lang);
+            for (String key : p.stringPropertyNames()) {
+                String v = p.getProperty(key);
+                if (!v.contains("{")) {
+                    assertFalse(v.contains("''"), lang + ": " + key);
+                }
+            }
+        }
+    }
 }

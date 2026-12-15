@@ -1,6 +1,6 @@
 package com.wordlearning.model.trophy;
 
-/** Трофей за першу завершену тренування. */
+/** Трофей за перше завершене тренування. */
 public class FirstStepTrophy extends Trophy {
     /** Створює трофей. */
     public FirstStepTrophy() {

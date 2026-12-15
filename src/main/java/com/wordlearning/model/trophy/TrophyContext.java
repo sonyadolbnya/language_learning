@@ -5,7 +5,7 @@ package com.wordlearning.model.trophy;
  *
  * @param finishedSessions             кількість завершених тренувань
  * @param learnedWordsTotal            засвоєно слів (сума за всіма мовами)
- * @param lastSessionPerfect           чи остання завершена тренування без помилок
+ * @param lastSessionPerfect           чи останнє завершене тренування без помилок
  * @param streakDays                   поточна серія днів
  * @param maxUnlockedLevel             максимальний відкритий рівень в будь-якому напрямі
  * @param anyDirectionMastered         чи засвоєно всі слова хоча б в одному напрямі

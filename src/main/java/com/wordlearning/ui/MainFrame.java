@@ -59,12 +59,13 @@ public class MainFrame extends JFrame implements AppListener {
     }
 
     /**
-     * Точка входу для запуску тренування напрямку; режими підключаються в наступних задачах.
+     * Запускає тренування напрямку: вибір режиму, потім вікно тренування.
      *
      * @param direction обраний напрямок
      */
     private void startLearning(Direction direction) {
-        // Вибір режиму і вікно тренування з'являться в задачі 14.
+        ModeChooserDialog.choose(this)
+                .ifPresent(mode -> new TrainingDialog(this, ctx, direction, mode).setVisible(true));
     }
 
     @Override

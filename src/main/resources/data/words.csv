@@ -1,0 +1,181 @@
+direction;level;en;uk;fr;es;de
+DAILY;1;bread;хліб;le pain;el pan;das Brot
+DAILY;1;water;вода;l'eau;el agua;das Wasser
+DAILY;1;apple;яблуко;la pomme;la manzana;der Apfel
+DAILY;1;milk;молоко;le lait;la leche;die Milch
+DAILY;1;house;будинок;la maison;la casa;das Haus
+DAILY;1;table;стіл;la table;la mesa;der Tisch
+DAILY;1;cheese;сир;le fromage;el queso;der Käse
+DAILY;1;egg;яйце;l'œuf;el huevo;das Ei
+DAILY;1;chair;стілець;la chaise;la silla;der Stuhl
+DAILY;1;key;ключ;la clé;la llave;der Schlüssel
+DAILY;2;to cook;готувати;cuisiner;cocinar;kochen
+DAILY;2;to wash;мити;laver;lavar;waschen
+DAILY;2;to buy;купувати;acheter;comprar;kaufen
+DAILY;2;tasty;смачний;délicieux;delicioso;lecker
+DAILY;2;clean;чистий;propre;limpio;sauber
+DAILY;2;sweet;солодкий;sucré;dulce;süß
+DAILY;2;hungry;голодний;affamé;hambriento;hungrig
+DAILY;2;to sleep;спати;dormir;dormir;schlafen
+DAILY;2;empty;порожній;vide;vacío;leer
+DAILY;2;fresh;свіжий;frais;fresco;frisch
+DAILY;3;habit;звичка;l'habitude;el hábito;die Gewohnheit
+DAILY;3;neighbor;сусід;le voisin;el vecino;der Nachbar
+DAILY;3;routine;рутина;la routine;la rutina;die Routine
+DAILY;3;comfort;комфорт;le confort;la comodidad;der Komfort
+DAILY;3;hospitality;гостинність;l'hospitalité;la hospitalidad;die Gastfreundschaft
+DAILY;3;ingredient;інгредієнт;l'ingrédient;el ingrediente;die Zutat
+DAILY;3;recipe;рецепт;la recette;la receta;das Rezept
+DAILY;3;to rent;орендувати;louer;alquilar;mieten
+DAILY;3;appetite;апетит;l'appétit;el apetito;der Appetit
+DAILY;3;tradition;традиція;la tradition;la tradición;die Tradition
+TRAVEL;1;ticket;квиток;le billet;el billete;die Fahrkarte
+TRAVEL;1;suitcase;валіза;la valise;la maleta;der Koffer
+TRAVEL;1;passport;паспорт;le passeport;el pasaporte;der Reisepass
+TRAVEL;1;hotel;готель;l'hôtel;el hotel;das Hotel
+TRAVEL;1;train;потяг;le train;el tren;der Zug
+TRAVEL;1;airplane;літак;l'avion;el avión;das Flugzeug
+TRAVEL;1;map;мапа;la carte;el mapa;die Karte
+TRAVEL;1;beach;пляж;la plage;la playa;der Strand
+TRAVEL;1;city;місто;la ville;la ciudad;die Stadt
+TRAVEL;1;road;дорога;la route;el camino;die Straße
+TRAVEL;2;to travel;подорожувати;voyager;viajar;reisen
+TRAVEL;2;to book;бронювати;réserver;reservar;buchen
+TRAVEL;2;to arrive;прибувати;arriver;llegar;ankommen
+TRAVEL;2;to depart;вирушати;partir;salir;abreisen
+TRAVEL;2;to visit;відвідувати;visiter;visitar;besuchen
+TRAVEL;2;far;далекий;lointain;lejano;weit
+TRAVEL;2;foreign;іноземний;étranger;extranjero;ausländisch
+TRAVEL;2;tourist;турист;le touriste;el turista;der Tourist
+TRAVEL;2;crowded;людний;bondé;abarrotado;überfüllt
+TRAVEL;2;delayed;затриманий;retardé;retrasado;verspätet
+TRAVEL;3;border;кордон;la frontière;la frontera;die Grenze
+TRAVEL;3;customs;митниця;la douane;la aduana;der Zoll
+TRAVEL;3;visa;віза;le visa;el visado;das Visum
+TRAVEL;3;itinerary;маршрут;l'itinéraire;el itinerario;die Reiseroute
+TRAVEL;3;souvenir;сувенір;le souvenir;el recuerdo;das Andenken
+TRAVEL;3;excursion;екскурсія;l'excursion;la excursión;der Ausflug
+TRAVEL;3;insurance;страхування;l'assurance;el seguro;die Versicherung
+TRAVEL;3;currency;валюта;la devise;la divisa;die Währung
+TRAVEL;3;accommodation;проживання;l'hébergement;el alojamiento;die Unterkunft
+TRAVEL;3;journey;подорож;le voyage;el viaje;die Reise
+FUN;1;movie;фільм;le film;la película;der Film
+FUN;1;song;пісня;la chanson;la canción;das Lied
+FUN;1;game;гра;le jeu;el juego;das Spiel
+FUN;1;music;музика;la musique;la música;die Musik
+FUN;1;book;книга;le livre;el libro;das Buch
+FUN;1;guitar;гітара;la guitare;la guitarra;die Gitarre
+FUN;1;cinema;кінотеатр;le cinéma;el cine;das Kino
+FUN;1;toy;іграшка;le jouet;el juguete;das Spielzeug
+FUN;1;party;вечірка;la fête;la fiesta;die Party
+FUN;1;concert;концерт;le concert;el concierto;das Konzert
+FUN;2;to play;грати;jouer;jugar;spielen
+FUN;2;to sing;співати;chanter;cantar;singen
+FUN;2;to dance;танцювати;danser;bailar;tanzen
+FUN;2;to laugh;сміятися;rire;reír;lachen
+FUN;2;funny;смішний;drôle;gracioso;lustig
+FUN;2;boring;нудний;ennuyeux;aburrido;langweilig
+FUN;2;to watch;дивитися;regarder;mirar;schauen
+FUN;2;famous;відомий;célèbre;famoso;berühmt
+FUN;2;scary;страшний;effrayant;aterrador;gruselig
+FUN;2;to win;вигравати;gagner;ganar;gewinnen
+FUN;3;plot;сюжет;l'intrigue;la trama;die Handlung
+FUN;3;actor;актор;l'acteur;el actor;der Schauspieler
+FUN;3;director;режисер;le réalisateur;el director;der Regisseur
+FUN;3;audience;публіка;le public;el público;das Publikum
+FUN;3;genre;жанр;le genre;el género;das Genre
+FUN;3;comedy;комедія;la comédie;la comedia;die Komödie
+FUN;3;festival;фестиваль;le festival;el festival;das Festival
+FUN;3;entertainment;розвага;le divertissement;el entretenimiento;die Unterhaltung
+FUN;3;talent;талант;le talent;el talento;das Talent
+FUN;3;rehearsal;репетиція;la répétition;el ensayo;die Probe
+SCIENCE;1;computer;комп'ютер;l'ordinateur;el ordenador;der Computer
+SCIENCE;1;phone;телефон;le téléphone;el teléfono;das Telefon
+SCIENCE;1;robot;робот;le robot;el robot;der Roboter
+SCIENCE;1;star;зірка;l'étoile;la estrella;der Stern
+SCIENCE;1;sun;сонце;le soleil;el sol;die Sonne
+SCIENCE;1;moon;місяць;la lune;la luna;der Mond
+SCIENCE;1;planet;планета;la planète;el planeta;der Planet
+SCIENCE;1;screen;екран;l'écran;la pantalla;der Bildschirm
+SCIENCE;1;battery;батарея;la batterie;la batería;die Batterie
+SCIENCE;1;camera;камера;la caméra;la cámara;die Kamera
+SCIENCE;2;to invent;винаходити;inventer;inventar;erfinden
+SCIENCE;2;to measure;вимірювати;mesurer;medir;messen
+SCIENCE;2;to discover;відкривати;découvrir;descubrir;entdecken
+SCIENCE;2;to test;випробовувати;tester;probar;testen
+SCIENCE;2;to connect;з'єднувати;connecter;conectar;verbinden
+SCIENCE;2;digital;цифровий;numérique;digital;digital
+SCIENCE;2;artificial;штучний;artificiel;artificial;künstlich
+SCIENCE;2;electric;електричний;électrique;eléctrico;elektrisch
+SCIENCE;2;microscope;мікроскоп;le microscope;el microscopio;das Mikroskop
+SCIENCE;2;to build;будувати;construire;construir;bauen
+SCIENCE;3;gravity;гравітація;la gravité;la gravedad;die Schwerkraft
+SCIENCE;3;atom;атом;l'atome;el átomo;das Atom
+SCIENCE;3;energy;енергія;l'énergie;la energía;die Energie
+SCIENCE;3;theory;теорія;la théorie;la teoría;die Theorie
+SCIENCE;3;hypothesis;гіпотеза;l'hypothèse;la hipótesis;die Hypothese
+SCIENCE;3;algorithm;алгоритм;l'algorithme;el algoritmo;der Algorithmus
+SCIENCE;3;molecule;молекула;la molécule;la molécula;das Molekül
+SCIENCE;3;evolution;еволюція;l'évolution;la evolución;die Evolution
+SCIENCE;3;radiation;випромінювання;le rayonnement;la radiación;die Strahlung
+SCIENCE;3;genetics;генетика;la génétique;la genética;die Genetik
+WORK;1;office;офіс;le bureau;la oficina;das Büro
+WORK;1;boss;начальник;le chef;el jefe;der Chef
+WORK;1;colleague;колега;le collègue;el colega;der Kollege
+WORK;1;meeting;нарада;la réunion;la reunión;die Besprechung
+WORK;1;money;гроші;l'argent;el dinero;das Geld
+WORK;1;salary;зарплата;le salaire;el salario;das Gehalt
+WORK;1;company;компанія;l'entreprise;la empresa;das Unternehmen
+WORK;1;client;клієнт;le client;el cliente;der Kunde
+WORK;1;job;робота;le travail;el trabajo;die Arbeit
+WORK;1;price;ціна;le prix;el precio;der Preis
+WORK;2;to work;працювати;travailler;trabajar;arbeiten
+WORK;2;to sell;продавати;vendre;vender;verkaufen
+WORK;2;to pay;платити;payer;pagar;bezahlen
+WORK;2;to earn;заробляти;gagner;ganar;verdienen
+WORK;2;to hire;наймати;embaucher;contratar;einstellen
+WORK;2;to manage;керувати;diriger;dirigir;leiten
+WORK;2;busy;зайнятий;occupé;ocupado;beschäftigt
+WORK;2;expensive;дорогий;cher;caro;teuer
+WORK;2;to sign;підписувати;signer;firmar;unterschreiben
+WORK;2;to plan;планувати;planifier;planificar;planen
+WORK;3;contract;контракт;le contrat;el contrato;der Vertrag
+WORK;3;profit;прибуток;le bénéfice;el beneficio;der Gewinn
+WORK;3;invoice;рахунок;la facture;la factura;die Rechnung
+WORK;3;tax;податок;l'impôt;el impuesto;die Steuer
+WORK;3;career;кар'єра;la carrière;la carrera;die Karriere
+WORK;3;negotiation;переговори;la négociation;la negociación;die Verhandlung
+WORK;3;investment;інвестиція;l'investissement;la inversión;die Investition
+WORK;3;deadline;термін;le délai;el plazo;die Frist
+WORK;3;budget;бюджет;le budget;el presupuesto;das Budget
+WORK;3;strategy;стратегія;la stratégie;la estrategia;die Strategie
+HEALTH;1;doctor;лікар;le médecin;el médico;der Arzt
+HEALTH;1;hospital;лікарня;l'hôpital;el hospital;das Krankenhaus
+HEALTH;1;pill;таблетка;le comprimé;la pastilla;die Tablette
+HEALTH;1;head;голова;la tête;la cabeza;der Kopf
+HEALTH;1;heart;серце;le cœur;el corazón;das Herz
+HEALTH;1;leg;нога;la jambe;la pierna;das Bein
+HEALTH;1;football;футбол;le football;el fútbol;der Fußball
+HEALTH;1;ball;м'яч;le ballon;la pelota;der Ball
+HEALTH;1;bicycle;велосипед;le vélo;la bicicleta;das Fahrrad
+HEALTH;1;pool;басейн;la piscine;la piscina;das Schwimmbad
+HEALTH;2;to run;бігати;courir;correr;laufen
+HEALTH;2;to swim;плавати;nager;nadar;schwimmen
+HEALTH;2;to jump;стрибати;sauter;saltar;springen
+HEALTH;2;to train;тренуватися;s'entraîner;entrenar;trainieren
+HEALTH;2;to heal;лікувати;soigner;curar;heilen
+HEALTH;2;healthy;здоровий;sain;sano;gesund
+HEALTH;2;sick;хворий;malade;enfermo;krank
+HEALTH;2;strong;сильний;fort;fuerte;stark
+HEALTH;2;tired;втомлений;fatigué;cansado;müde
+HEALTH;2;fast;швидкий;rapide;rápido;schnell
+HEALTH;3;muscle;м'яз;le muscle;el músculo;der Muskel
+HEALTH;3;endurance;витривалість;l'endurance;la resistencia;die Ausdauer
+HEALTH;3;nutrition;харчування;la nutrition;la nutrición;die Ernährung
+HEALTH;3;vitamin;вітамін;la vitamine;la vitamina;das Vitamin
+HEALTH;3;diet;дієта;le régime;la dieta;die Diät
+HEALTH;3;injury;травма;la blessure;la lesión;die Verletzung
+HEALTH;3;fever;гарячка;la fièvre;la fiebre;das Fieber
+HEALTH;3;immunity;імунітет;l'immunité;la inmunidad;die Immunität
+HEALTH;3;recovery;одужання;la guérison;la recuperación;die Genesung
+HEALTH;3;tournament;турнір;le tournoi;el torneo;das Turnier

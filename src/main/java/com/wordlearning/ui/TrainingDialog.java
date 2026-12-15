@@ -44,7 +44,7 @@ public class TrainingDialog extends JDialog {
      * @param mode  режим тренування
      */
     public TrainingDialog(Window owner, AppContext ctx, Direction d, ExerciseType mode) {
-        super(owner, I18n.t(mode.i18nKey()) + " — " + I18n.t(d.i18nKey()), DEFAULT_MODALITY_TYPE);
+        super(owner, I18n.t(mode.i18nKey()) + " · " + I18n.t(d.i18nKey()), DEFAULT_MODALITY_TYPE);
         this.ctx = ctx;
         this.profile = ctx.getProfileService().getProfile().orElseThrow();
         this.session = ctx.getLearningService().start(profile, d, mode);

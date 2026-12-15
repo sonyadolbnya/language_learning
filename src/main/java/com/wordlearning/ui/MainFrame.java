@@ -21,6 +21,7 @@ public class MainFrame extends JFrame implements AppListener {
     private final AppContext ctx;
     private final HomePanel homePanel;
     private final TrophiesPanel trophiesPanel;
+    private final ProfilePanel profilePanel;
 
     /**
      * Створює і показує головне вікно.
@@ -32,12 +33,13 @@ public class MainFrame extends JFrame implements AppListener {
         this.ctx = ctx;
         this.homePanel = new HomePanel(ctx, this::startLearning);
         this.trophiesPanel = new TrophiesPanel(ctx);
+        this.profilePanel = new ProfilePanel(ctx, () -> recreate(ctx));
 
         JTabbedPane tabs = new JTabbedPane();
         tabs.addTab(I18n.t("nav.home"), homePanel);
         tabs.addTab(I18n.t("nav.trophies"), trophiesPanel);
         tabs.addTab(I18n.t("nav.stats"), placeholder());
-        tabs.addTab(I18n.t("nav.profile"), placeholder());
+        tabs.addTab(I18n.t("nav.profile"), profilePanel);
         setContentPane(tabs);
 
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -80,6 +82,7 @@ public class MainFrame extends JFrame implements AppListener {
     public void refreshAll() {
         homePanel.refresh();
         trophiesPanel.refresh();
+        profilePanel.refresh();
     }
 
     @Override

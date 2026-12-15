@@ -50,4 +50,28 @@ class PanelsSmokeTest {
         var panel = new TrophiesPanel(ctx);
         assertEquals(11, countComponents(panel, TrophyCard.class));
     }
+
+    @Test
+    void profilePanelListsSixDirections() {
+        var ctx = AppContext.create(TestSupport.freshDb(), clock, new Random(1));
+        TestSupport.seed(ctx.getDatabase());
+        ctx.getProfileService().createProfile("Ann", 20, UiLanguage.UK, Language.UK, Language.EN,
+                Set.of(Direction.TRAVEL, Direction.FUN));
+        var panel = new ProfilePanel(ctx, () -> {});
+        java.util.List<javax.swing.JCheckBox> boxes = new java.util.ArrayList<>();
+        collect(panel, boxes);
+        assertEquals(6, boxes.size());
+        assertEquals(2, boxes.stream().filter(javax.swing.JCheckBox::isSelected).count());
+    }
+
+    private static void collect(Container c, java.util.List<javax.swing.JCheckBox> out) {
+        for (Component child : c.getComponents()) {
+            if (child instanceof javax.swing.JCheckBox b) {
+                out.add(b);
+            }
+            if (child instanceof Container sub) {
+                collect(sub, out);
+            }
+        }
+    }
 }

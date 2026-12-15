@@ -13,15 +13,10 @@ import java.awt.Component;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.Window;
-import java.util.EnumSet;
 import java.util.Optional;
-import java.util.Set;
 
 /** Модальний діалог вибору режиму тренування. */
 public final class ModeChooserDialog {
-    private static final Set<ExerciseType> AVAILABLE =
-            EnumSet.of(ExerciseType.FLASHCARD, ExerciseType.MULTIPLE_CHOICE, ExerciseType.TYPING);
-
     private ModeChooserDialog() {
     }
 
@@ -43,7 +38,6 @@ public final class ModeChooserDialog {
         JPanel list = new JPanel(new GridLayout(0, 1, 0, 8));
         for (ExerciseType type : ExerciseType.values()) {
             JButton b = new JButton(I18n.t(type.i18nKey()));
-            b.setEnabled(AVAILABLE.contains(type));
             b.addActionListener(e -> {
                 picked[0] = type;
                 dialog.dispose();

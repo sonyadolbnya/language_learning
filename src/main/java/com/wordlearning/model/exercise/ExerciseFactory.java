@@ -42,7 +42,7 @@ public class ExerciseFactory {
      * @param nativeLang     рідна мова
      * @param targetLang     мова вивчення
      * @return створена вправа
-     * @throws UnsupportedOperationException якщо тип ще не підтримується
+     *         (для {@link ExerciseType#MIXED} тип обирається випадково серед конкретних)
      */
     public Exercise create(ExerciseType type, Word word, List<Word> directionWords,
                            Language nativeLang, Language targetLang) {
@@ -51,8 +51,32 @@ public class ExerciseFactory {
             case MULTIPLE_CHOICE -> new MultipleChoiceExercise(word, nativeLang, targetLang,
                     buildOptions(word, directionWords, nativeLang));
             case TYPING -> new TypingExercise(word, nativeLang, targetLang);
-            default -> throw new UnsupportedOperationException("Unsupported exercise type: " + type);
+            case TRUE_FALSE -> new TrueFalseExercise(word, nativeLang, targetLang,
+                    buildShownTranslation(word, directionWords, nativeLang));
+            case ASSEMBLE -> new AssembleWordExercise(word, nativeLang, targetLang, random);
+            case MIXED -> {
+                List<ExerciseType> types = ExerciseType.concreteTypes();
+                yield create(types.get(random.nextInt(types.size())), word, directionWords, nativeLang, targetLang);
+            }
         };
+    }
+
+    private String buildShownTranslation(Word word, List<Word> directionWords, Language nativeLang) {
+        String correct = word.text(nativeLang);
+        if (random.nextBoolean()) {
+            return correct;
+        }
+        List<String> others = new ArrayList<>();
+        for (Word w : directionWords) {
+            String t = w.text(nativeLang);
+            if (w != word && !t.equals(correct)) {
+                others.add(t);
+            }
+        }
+        if (others.isEmpty()) {
+            return correct;
+        }
+        return others.get(random.nextInt(others.size()));
     }
 
     private List<String> buildOptions(Word word, List<Word> directionWords, Language nativeLang) {

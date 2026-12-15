@@ -2,7 +2,8 @@ package com.wordlearning.model.exercise;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.wordlearning.TestSupport;
@@ -52,8 +53,47 @@ class ExerciseFactoryTest {
     }
 
     @Test
-    void unsupportedTypeThrowsForNow() {
-        assertThrows(UnsupportedOperationException.class,
-                () -> factory.create(ExerciseType.TRUE_FALSE, w, dirWords, Language.UK, Language.EN));
+    void trueFalseCheck() {
+        var shownRight = new TrueFalseExercise(w, Language.UK, Language.EN, w.text(Language.UK));
+        assertTrue(shownRight.isShownCorrect());
+        assertTrue(shownRight.check(TrueFalseExercise.TRUE));
+        assertFalse(shownRight.check(TrueFalseExercise.FALSE));
+        var shownWrong = new TrueFalseExercise(w, Language.UK, Language.EN, "інше");
+        assertFalse(shownWrong.isShownCorrect());
+        assertTrue(shownWrong.check(TrueFalseExercise.FALSE));
+        assertFalse(shownWrong.check(TrueFalseExercise.TRUE));
+        assertFalse(shownWrong.check(null));
+    }
+
+    @Test
+    void factoryTrueFalseRoughlyHalf() {
+        var f = new ExerciseFactory(new Random(7));
+        int right = 0;
+        for (int i = 0; i < 1000; i++) {
+            var ex = (TrueFalseExercise) f.create(ExerciseType.TRUE_FALSE, w, dirWords, Language.UK, Language.EN);
+            if (ex.isShownCorrect()) {
+                right++;
+            } else {
+                assertNotEquals(w.text(Language.UK), ex.getShownTranslation());
+            }
+        }
+        assertTrue(right >= 400 && right <= 600, "right=" + right);
+    }
+
+    @Test
+    void factoryCreatesAssemble() {
+        assertInstanceOf(AssembleWordExercise.class,
+                factory.create(ExerciseType.ASSEMBLE, w, dirWords, Language.UK, Language.EN));
+    }
+
+    @Test
+    void mixedProducesOnlyConcreteTypes() {
+        var seen = new HashSet<ExerciseType>();
+        for (int i = 0; i < 100; i++) {
+            var ex = factory.create(ExerciseType.MIXED, w, dirWords, Language.UK, Language.EN);
+            assertTrue(ExerciseType.concreteTypes().contains(ex.getType()));
+            seen.add(ex.getType());
+        }
+        assertTrue(seen.size() >= 3);
     }
 }

@@ -9,6 +9,10 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 /** Проста шина подій застосунку (патерн «спостерігач»). */
 public class AppEvents {
+    /** Створює порожню шину без підписників. */
+    public AppEvents() {
+    }
+
     private final List<AppListener> listeners = new CopyOnWriteArrayList<>();
 
     /**

@@ -5,11 +5,17 @@ import java.util.List;
 
 /** Тип вправи (режим тренування). */
 public enum ExerciseType {
+    /** Картки. */
     FLASHCARD,
+    /** Тест з варіантами. */
     MULTIPLE_CHOICE,
+    /** Введення слова. */
     TYPING,
+    /** Правда чи ні. */
     TRUE_FALSE,
+    /** Збери слово з літер. */
     ASSEMBLE,
+    /** Змішаний режим. */
     MIXED;
 
     /**

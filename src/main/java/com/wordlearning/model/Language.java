@@ -2,10 +2,15 @@ package com.wordlearning.model;
 
 /** Мова, яку можна вивчати або з якої перекладаємо. */
 public enum Language {
+    /** Англійська. */
     EN("English"),
+    /** Українська. */
     UK("Українська"),
+    /** Французька. */
     FR("Français"),
+    /** Іспанська. */
     ES("Español"),
+    /** Німецька. */
     DE("Deutsch");
 
     private final String nativeName;

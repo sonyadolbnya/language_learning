@@ -4,7 +4,9 @@ import java.util.Locale;
 
 /** Мова інтерфейсу застосунку. */
 public enum UiLanguage {
+    /** Український інтерфейс. */
     UK(Locale.of("uk")),
+    /** Англійський інтерфейс. */
     EN(Locale.ENGLISH);
 
     private final Locale locale;

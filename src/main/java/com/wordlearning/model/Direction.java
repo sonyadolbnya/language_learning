@@ -2,11 +2,17 @@ package com.wordlearning.model;
 
 /** Тематичний напрямок словника. */
 public enum Direction {
+    /** Повсякденне життя. */
     DAILY,
+    /** Подорожі. */
     TRAVEL,
+    /** Розваги. */
     FUN,
+    /** Наука. */
     SCIENCE,
+    /** Робота. */
     WORK,
+    /** Здоров'я. */
     HEALTH;
 
     /**

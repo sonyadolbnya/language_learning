@@ -4,8 +4,11 @@ import java.util.Optional;
 
 /** Рівень складності слів у напрямку. */
 public enum Level {
+    /** Початковий рівень. */
     BEGINNER(1),
+    /** Середній рівень. */
     INTERMEDIATE(2),
+    /** Просунутий рівень. */
     ADVANCED(3);
 
     private final int number;

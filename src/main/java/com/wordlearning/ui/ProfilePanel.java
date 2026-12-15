@@ -31,7 +31,6 @@ import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.text.ParseException;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -228,16 +227,11 @@ public class ProfilePanel extends JPanel {
     }
 
     private void save() {
-        try {
-            ageSpinner.commitEdit();
-        } catch (ParseException ignored) {
-            // залишається попереднє коректне значення моделі
-        }
         UiLanguage ui = (UiLanguage) uiBox.getSelectedItem();
         UiLanguage previous = ctx.getProfileService().getProfile().orElseThrow().getUiLanguage();
         try {
             UserProfile saved = ctx.getProfileService().updateProfile(nameField.getText(),
-                    (Integer) ageSpinner.getValue(), ui, (Language) nativeBox.getSelectedItem(),
+                    AgeInput.read(ageSpinner), ui, (Language) nativeBox.getSelectedItem(),
                     (Language) targetBox.getSelectedItem());
             nameField.setText(saved.getName());
         } catch (ValidationException ex) {

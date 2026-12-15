@@ -78,6 +78,7 @@ public class QuickStartDialog extends JDialog {
                 System.exit(0);
             }
         });
+        AppIcons.installAppIcon(this);
         build();
         setSize(560, 440);
         setLocationRelativeTo(null);
@@ -283,8 +284,11 @@ public class QuickStartDialog extends JDialog {
     }
 
     private void onNext() {
-        collect();
         try {
+            if (step == 1) {
+                age = AgeInput.read(ageSpinner);
+            }
+            collect();
             if (step == 1) {
                 ProfileService.validate(name, age, Language.UK, Language.EN);
             } else if (step == 2) {

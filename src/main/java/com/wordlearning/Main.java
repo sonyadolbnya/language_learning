@@ -6,10 +6,12 @@ import com.wordlearning.dao.DirectionDao;
 import com.wordlearning.dao.WordDao;
 import com.wordlearning.model.UserProfile;
 import com.wordlearning.service.DemoSeeder;
+import com.wordlearning.ui.AppIcons;
 import com.wordlearning.ui.I18n;
 import com.wordlearning.ui.MainFrame;
 import com.wordlearning.ui.QuickStartDialog;
 
+import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import java.io.IOException;
@@ -32,6 +34,25 @@ public final class Main {
      * @param args аргументи командного рядка; {@code --demo} наповнює порожню базу демонстраційними даними
      */
     public static void main(String[] args) {
+        AppContext ctx;
+        try {
+            ctx = openContext(args);
+        } catch (RuntimeException e) {
+            JOptionPane.showMessageDialog(null, e.getMessage() == null ? e.toString() : e.getMessage(),
+                    I18n.t("error.title"), JOptionPane.ERROR_MESSAGE, AppIcons.error(48));
+            System.exit(1);
+            return;
+        }
+
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception ignored) {
+            // залишаємо стандартний вигляд, якщо системна тема недоступна
+        }
+        SwingUtilities.invokeLater(() -> start(ctx));
+    }
+
+    private static AppContext openContext(String[] args) {
         Database db = Database.openFile(Path.of("data", "words.db"));
         db.initSchema();
         new DirectionDao(db).ensureDirections();
@@ -44,13 +65,7 @@ public final class Main {
         if (Arrays.asList(args).contains("--demo")) {
             new DemoSeeder(ctx).seedIfNoProfile();
         }
-
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception ignored) {
-            // залишаємо стандартний вигляд, якщо системна тема недоступна
-        }
-        SwingUtilities.invokeLater(() -> start(ctx));
+        return ctx;
     }
 
     private static void start(AppContext ctx) {

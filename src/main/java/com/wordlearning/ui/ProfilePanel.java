@@ -3,6 +3,7 @@ package com.wordlearning.ui;
 import com.wordlearning.AppContext;
 import com.wordlearning.model.Direction;
 import com.wordlearning.model.Language;
+import com.wordlearning.model.Level;
 import com.wordlearning.model.UiLanguage;
 import com.wordlearning.model.UserProfile;
 import com.wordlearning.service.DirectionProgress;
@@ -14,12 +15,11 @@ import javax.swing.BoxLayout;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
+import javax.swing.JComponent;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPanel;
-import javax.swing.JProgressBar;
-import javax.swing.JScrollPane;
 import javax.swing.JSpinner;
 import javax.swing.JTextField;
 import javax.swing.SpinnerNumberModel;
@@ -27,16 +27,12 @@ import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Вкладка «Профіль»: редагування даних, мов і обраних напрямків, прогрес усіх напрямків. */
+/** Розділ «Профіль»: редагування даних, мов і обраних напрямків, прогрес усіх напрямків. */
 public class ProfilePanel extends JPanel {
     private final AppContext ctx;
     private final Runnable onLanguageChanged;
@@ -48,8 +44,7 @@ public class ProfilePanel extends JPanel {
     private final JComboBox<Language> targetBox = new JComboBox<>(Language.values());
 
     private final Map<Direction, JCheckBox> featuredBoxes = new EnumMap<>(Direction.class);
-    private final Map<Direction, JLabel> levelLabels = new EnumMap<>(Direction.class);
-    private final Map<Direction, JProgressBar> bars = new EnumMap<>(Direction.class);
+    private final Map<Direction, DirectionRow> rows = new EnumMap<>(Direction.class);
     private boolean updating;
 
     /**
@@ -62,30 +57,45 @@ public class ProfilePanel extends JPanel {
         this.ctx = ctx;
         this.onLanguageChanged = onLanguageChanged;
         setLayout(new BorderLayout());
-        setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
+        setBackground(Theme.CONTENT);
 
         JPanel content = new JPanel();
+        content.setOpaque(false);
         content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
+        content.setBorder(BorderFactory.createEmptyBorder(Theme.PAD, Theme.PAD, Theme.PAD, Theme.PAD));
+        content.add(left(Theme.title(I18n.t("profile.heading"))));
+        content.add(Box.createVerticalStrut(22));
+        content.add(left(Theme.sectionTitle(I18n.t("profile.form.title"))));
+        content.add(Box.createVerticalStrut(10));
         content.add(buildForm());
-        content.add(Box.createVerticalStrut(16));
+        content.add(Box.createVerticalStrut(12));
+        JButton save = Theme.primaryButton(I18n.t("profile.save"));
+        save.addActionListener(e -> save());
+        JPanel saveRow = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+        saveRow.setOpaque(false);
+        saveRow.add(save);
+        content.add(left(saveRow));
+        content.add(Box.createVerticalStrut(26));
+        content.add(left(Theme.sectionTitle(I18n.t("profile.directions.title"))));
+        content.add(Box.createVerticalStrut(4));
+        content.add(left(Theme.secondary(I18n.t("profile.directions.hint"))));
+        content.add(Box.createVerticalStrut(10));
         content.add(buildDirections());
-        JPanel holder = new JPanel(new BorderLayout());
-        holder.add(content, BorderLayout.NORTH);
-        JScrollPane scroll = new JScrollPane(holder);
-        scroll.setBorder(null);
-        scroll.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-        scroll.getVerticalScrollBar().setUnitIncrement(16);
-        add(scroll, BorderLayout.CENTER);
+        add(Theme.scroll(content), BorderLayout.CENTER);
 
         loadForm();
         refresh();
     }
 
-    private JPanel buildForm() {
-        JPanel form = new JPanel(new GridBagLayout());
-        form.setAlignmentX(LEFT_ALIGNMENT);
-        form.setBorder(BorderFactory.createTitledBorder(I18n.t("profile.form.title")));
+    private static JComponent left(JComponent c) {
+        c.setAlignmentX(LEFT_ALIGNMENT);
+        if (!(c instanceof JLabel)) {
+            c.setMaximumSize(new Dimension(Integer.MAX_VALUE, c.getPreferredSize().height));
+        }
+        return c;
+    }
 
+    private GroupBox buildForm() {
         uiBox.setRenderer(new DefaultListCellRenderer() {
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value, int index,
@@ -104,81 +114,33 @@ public class ProfilePanel extends JPanel {
                 }
             });
         }
-        ageSpinner.setPreferredSize(new Dimension(80, ageSpinner.getPreferredSize().height));
+        Dimension fieldSize = new Dimension(220, nameField.getPreferredSize().height);
+        nameField.setPreferredSize(fieldSize);
+        ageSpinner.setPreferredSize(new Dimension(90, ageSpinner.getPreferredSize().height));
+        for (JComboBox<?> box : List.of(uiBox, nativeBox, targetBox)) {
+            box.setPreferredSize(new Dimension(220, box.getPreferredSize().height));
+        }
 
-        addRow(form, 0, "profile.name", nameField);
-        addRow(form, 1, "profile.age", ageSpinner);
-        addRow(form, 2, "profile.ui", uiBox);
-        addRow(form, 3, "profile.native", nativeBox);
-        addRow(form, 4, "profile.target", targetBox);
-
-        JButton save = new JButton(I18n.t("profile.save"));
-        save.addActionListener(e -> save());
-        GridBagConstraints c = new GridBagConstraints();
-        c.gridx = 1;
-        c.gridy = 5;
-        c.anchor = GridBagConstraints.WEST;
-        c.insets = new Insets(10, 8, 8, 8);
-        form.add(save, c);
-        GridBagConstraints filler = new GridBagConstraints();
-        filler.gridx = 2;
-        filler.gridy = 0;
-        filler.weightx = 1;
-        form.add(Box.createHorizontalGlue(), filler);
+        GroupBox form = new GroupBox();
+        form.addRow(I18n.t("profile.name"), nameField);
+        form.addRow(I18n.t("profile.age"), ageSpinner);
+        form.addRow(I18n.t("profile.ui"), uiBox);
+        form.addRow(I18n.t("profile.native"), nativeBox);
+        form.addRow(I18n.t("profile.target"), targetBox);
         return form;
     }
 
-    private static void addRow(JPanel form, int row, String key, Component field) {
-        GridBagConstraints l = new GridBagConstraints();
-        l.gridx = 0;
-        l.gridy = row;
-        l.anchor = GridBagConstraints.WEST;
-        l.insets = new Insets(4, 8, 4, 8);
-        form.add(new JLabel(I18n.t(key)), l);
-        GridBagConstraints f = new GridBagConstraints();
-        f.gridx = 1;
-        f.gridy = row;
-        f.anchor = GridBagConstraints.WEST;
-        f.insets = new Insets(4, 8, 4, 8);
-        form.add(field, f);
-    }
-
-    private JPanel buildDirections() {
-        JPanel box = new JPanel();
-        box.setLayout(new BoxLayout(box, BoxLayout.Y_AXIS));
-        box.setAlignmentX(LEFT_ALIGNMENT);
-        box.setBorder(BorderFactory.createTitledBorder(I18n.t("profile.directions.title")));
-        JLabel hint = new JLabel(I18n.t("profile.directions.hint"));
-        hint.setBorder(BorderFactory.createEmptyBorder(2, 8, 6, 8));
-        hint.setAlignmentX(LEFT_ALIGNMENT);
-        box.add(hint);
-
+    private GroupBox buildDirections() {
+        GroupBox box = new GroupBox();
         for (Direction d : Direction.values()) {
-            JCheckBox check = new JCheckBox();
-            check.setPreferredSize(new Dimension(28, 24));
+            JCheckBox check = SwitchIcon.switchBox();
+            check.getAccessibleContext().setAccessibleName(I18n.t(d.i18nKey()));
             check.addActionListener(e -> toggleFeatured(d, check));
-            JLabel name = new JLabel(I18n.t(d.i18nKey()));
-            name.setFont(name.getFont().deriveFont(Font.BOLD));
-            name.setPreferredSize(new Dimension(190, 24));
-            JLabel level = new JLabel();
-            level.setPreferredSize(new Dimension(190, 24));
-            JProgressBar bar = new JProgressBar(0, 100);
-            bar.setStringPainted(true);
             featuredBoxes.put(d, check);
-            levelLabels.put(d, level);
-            bars.put(d, bar);
-
-            JPanel row = new JPanel(new BorderLayout(8, 0));
-            row.setBorder(BorderFactory.createEmptyBorder(3, 8, 3, 8));
-            JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
-            left.add(check);
-            left.add(name);
-            left.add(level);
-            row.add(left, BorderLayout.WEST);
-            row.add(bar, BorderLayout.CENTER);
-            row.setAlignmentX(LEFT_ALIGNMENT);
-            row.setMaximumSize(new Dimension(Integer.MAX_VALUE, row.getPreferredSize().height));
-            box.add(row);
+            DirectionProgress empty = new DirectionProgress(d, Level.BEGINNER, 0, 0, 0);
+            DirectionRow row = new DirectionRow(empty, check);
+            rows.put(d, row);
+            box.addRow(row);
         }
         return box;
     }
@@ -206,9 +168,7 @@ public class ProfilePanel extends JPanel {
         for (DirectionProgress dp : ctx.getStatsService().allDirections(p.getTargetLanguage())) {
             Direction d = dp.direction();
             featuredBoxes.get(d).setSelected(featured.contains(d));
-            levelLabels.get(d).setText(I18n.t("home.level", I18n.t(dp.unlockedLevel().i18nKey())));
-            bars.get(d).setValue(dp.percent());
-            bars.get(d).setString(dp.percent() + "%  (" + dp.learned() + "/" + dp.total() + ")");
+            rows.get(d).update(dp);
         }
         updating = false;
     }

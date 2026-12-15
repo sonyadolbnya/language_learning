@@ -113,11 +113,10 @@ class PanelsSmokeTest {
                 Set.of(Direction.TRAVEL, Direction.FUN));
         var panel = new StatsPanel(ctx);
         assertEquals(1, countComponents(panel, BarChartPanel.class));
-        var tables = new java.util.ArrayList<javax.swing.JTable>();
-        collectTables(panel, tables);
-        assertEquals(1, tables.size());
-        assertEquals(6, tables.get(0).getRowCount());
+        // прогрес за напрямами показано рядками (по одному на кожен з 6 напрямів)
+        assertEquals(6, countComponents(panel, DirectionRow.class));
         panel.refresh();
+        assertEquals(6, countComponents(panel, DirectionRow.class));
     }
 
     @Test
@@ -148,17 +147,6 @@ class PanelsSmokeTest {
         var g = img.createGraphics();
         chart.paint(g);
         g.dispose();
-    }
-
-    private static void collectTables(Container c, java.util.List<javax.swing.JTable> out) {
-        for (Component child : c.getComponents()) {
-            if (child instanceof javax.swing.JTable t) {
-                out.add(t);
-            }
-            if (child instanceof Container sub) {
-                collectTables(sub, out);
-            }
-        }
     }
 
     private static void collect(Container c, java.util.List<javax.swing.JCheckBox> out) {

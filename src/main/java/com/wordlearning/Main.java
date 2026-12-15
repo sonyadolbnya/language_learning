@@ -5,6 +5,7 @@ import com.wordlearning.dao.Database;
 import com.wordlearning.dao.DirectionDao;
 import com.wordlearning.dao.WordDao;
 import com.wordlearning.model.UserProfile;
+import com.wordlearning.service.DemoSeeder;
 import com.wordlearning.ui.I18n;
 import com.wordlearning.ui.MainFrame;
 import com.wordlearning.ui.QuickStartDialog;
@@ -16,6 +17,7 @@ import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.file.Path;
 import java.time.Clock;
+import java.util.Arrays;
 import java.util.Optional;
 import java.util.Random;
 
@@ -27,7 +29,7 @@ public final class Main {
     /**
      * Запускає застосунок.
      *
-     * @param args аргументи командного рядка (поки не використовуються)
+     * @param args аргументи командного рядка; {@code --demo} наповнює порожню базу демонстраційними даними
      */
     public static void main(String[] args) {
         Database db = Database.openFile(Path.of("data", "words.db"));
@@ -39,6 +41,9 @@ public final class Main {
             throw new UncheckedIOException(e);
         }
         AppContext ctx = AppContext.create(db, Clock.systemDefaultZone(), new Random());
+        if (Arrays.asList(args).contains("--demo")) {
+            new DemoSeeder(ctx).seedIfNoProfile();
+        }
 
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());

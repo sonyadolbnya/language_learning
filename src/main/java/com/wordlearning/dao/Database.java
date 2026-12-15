@@ -97,12 +97,17 @@ public class Database implements AutoCloseable {
 
     /**
      * Виконує дію в одній транзакції: commit при успіху, rollback при будь-якій помилці.
+     * Якщо транзакція вже відкрита, дія просто виконується в її межах (вкладені виклики приєднуються).
      *
      * @param work дія, що працює з базою
      * @throws DaoException якщо керування транзакцією не вдалося
      */
     public void inTransaction(Runnable work) {
         try {
+            if (!connection.getAutoCommit()) {
+                work.run();
+                return;
+            }
             connection.setAutoCommit(false);
             try {
                 work.run();

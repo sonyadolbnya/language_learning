@@ -73,8 +73,8 @@ public class DemoSeeder {
             progress.save(progressOf(travel1.get(i), i < 9 ? 3 : 2, now.minusDays(i % 3)));
         }
         ctx.getDirectionDao().saveState(new DirectionState(TARGET, Direction.TRAVEL, Level.INTERMEDIATE));
-        // TRAVEL, рівень 2: перші кроки
-        int[] boxes2 = {1, 2, 1};
+        // TRAVEL, рівень 2: 7 слів засвоєно, 3 майже, тож одне ідеальне тренування відкриє рівень 3
+        int[] boxes2 = {3, 3, 3, 3, 3, 3, 3, 2, 2, 2};
         for (int i = 0; i < boxes2.length; i++) {
             progress.save(progressOf(travel2.get(i), boxes2[i], now.minusDays(i)));
         }

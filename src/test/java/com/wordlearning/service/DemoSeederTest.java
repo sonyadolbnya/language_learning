@@ -6,6 +6,9 @@ import com.wordlearning.model.Direction;
 import com.wordlearning.model.Language;
 import com.wordlearning.model.Level;
 import com.wordlearning.model.UserProfile;
+import com.wordlearning.model.exercise.Exercise;
+import com.wordlearning.model.exercise.ExerciseType;
+import com.wordlearning.model.exercise.FlashcardExercise;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -14,6 +17,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 
@@ -88,5 +92,18 @@ class DemoSeederTest {
             // очікувано
         }
         assertTrue(emptyCtx.getProfileService().getProfile().isEmpty());
+    }
+
+    @Test
+    void perfectTravelTrainingAfterSeedUnlocksAdvancedAndEarnsPerfect() {
+        seeder.seedIfNoProfile();
+        UserProfile profile = ctx.getProfileService().getProfile().orElseThrow();
+        ActiveSession session = ctx.getLearningService().start(profile, Direction.TRAVEL, ExerciseType.FLASHCARD);
+        for (Exercise e : session.getExercises()) {
+            assertTrue(ctx.getLearningService().answer(session, e, FlashcardExercise.KNOW));
+        }
+        SessionOutcome outcome = ctx.getLearningService().finish(session);
+        assertEquals(Optional.of(Level.ADVANCED), outcome.unlockedLevel());
+        assertTrue(outcome.newTrophies().stream().anyMatch(t -> t.getCode().equals("PERFECT")));
     }
 }

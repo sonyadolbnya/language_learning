@@ -16,6 +16,9 @@ import java.util.Random;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
 /** Димові тести панелей, що будуються без показу вікна. */
 class PanelsSmokeTest {
@@ -42,6 +45,44 @@ class PanelsSmokeTest {
                 Set.of(Direction.TRAVEL, Direction.FUN));
         var panel = new HomePanel(ctx, d -> {});
         assertEquals(2, countComponents(panel, DirectionCard.class));
+    }
+
+    @Test
+    void mainFrameSwitchesSectionsFromSidebar() {
+        assumeFalse(java.awt.GraphicsEnvironment.isHeadless());
+        var ctx = AppContext.create(TestSupport.freshDb(), clock, new Random(1));
+        TestSupport.seed(ctx.getDatabase());
+        ctx.getProfileService().createProfile("Ann", 20, UiLanguage.UK, Language.UK, Language.EN,
+                Set.of(Direction.TRAVEL));
+        var frame = new MainFrame(ctx, false);
+        try {
+            assertEquals(1, countComponents(frame.getContentPane(), Sidebar.class));
+            assertEquals(MainFrame.HOME, frame.currentSection());
+            var home = find(frame.getContentPane(), HomePanel.class);
+            var stats = find(frame.getContentPane(), StatsPanel.class);
+            assertTrue(home.isVisible());
+            frame.showSection(MainFrame.STATS);
+            assertEquals(MainFrame.STATS, frame.currentSection());
+            assertTrue(stats.isVisible());
+            assertFalse(home.isVisible());
+        } finally {
+            frame.dispose();
+        }
+    }
+
+    private static <T extends Component> T find(Container c, Class<T> type) {
+        for (Component child : c.getComponents()) {
+            if (type.isInstance(child)) {
+                return type.cast(child);
+            }
+            if (child instanceof Container sub) {
+                T found = find(sub, type);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
     }
 
     @Test

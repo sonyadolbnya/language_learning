@@ -2,18 +2,17 @@ package com.wordlearning.ui;
 
 import com.wordlearning.service.DirectionProgress;
 
-import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JProgressBar;
-import java.awt.Color;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.Font;
 
-/** Картка напрямку: назва, рівень, прогрес і кнопка «Вчити». */
-public class DirectionCard extends JPanel {
+/** Картка обраного напрямку: значок, назва, рівень, смуга прогресу і кнопка «Вчити». */
+public class DirectionCard extends RoundedPanel {
     /**
      * Створює картку напрямку.
      *
@@ -21,38 +20,50 @@ public class DirectionCard extends JPanel {
      * @param onLearn дія при натисканні кнопки «Вчити»
      */
     public DirectionCard(DirectionProgress p, Runnable onLearn) {
+        super(null, 18);
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(0xC8C8C8)),
-                BorderFactory.createEmptyBorder(14, 16, 14, 16)));
 
-        JLabel title = new JLabel(I18n.t(p.direction().i18nKey()));
-        title.setFont(title.getFont().deriveFont(Font.BOLD, 17f));
-        JLabel level = new JLabel(I18n.t("home.level", I18n.t(p.unlockedLevel().i18nKey())));
-        JLabel learned = new JLabel(I18n.t("home.learned", p.learned(), p.total()));
+        JLabel title = Theme.label(I18n.t(p.direction().i18nKey()), 16f, Font.BOLD, Theme.TEXT);
+        JLabel level = Theme.label(I18n.t("home.level", I18n.t(p.unlockedLevel().i18nKey())),
+                12.5f, Font.PLAIN, Theme.TEXT_SECONDARY);
+        JPanel names = new JPanel();
+        names.setOpaque(false);
+        names.setLayout(new BoxLayout(names, BoxLayout.Y_AXIS));
+        names.add(title);
+        names.add(Box.createVerticalStrut(2));
+        names.add(level);
+        JPanel head = new JPanel(new BorderLayout(12, 0));
+        head.setOpaque(false);
+        head.add(new JLabel(AppIcons.direction(p.direction(), 38)), BorderLayout.WEST);
+        head.add(names, BorderLayout.CENTER);
 
-        JProgressBar bar = new JProgressBar(0, 100);
+        ProgressLine bar = new ProgressLine(6);
         bar.setValue(p.percent());
-        bar.setStringPainted(true);
-        bar.setString(p.percent() + "%");
 
-        JButton learn = new JButton(I18n.t("home.learn"));
+        JPanel numbers = new JPanel(new BorderLayout());
+        numbers.setOpaque(false);
+        numbers.add(Theme.label(I18n.t("home.learned", p.learned(), p.total()), 12.5f, Font.PLAIN,
+                Theme.TEXT_SECONDARY), BorderLayout.WEST);
+        numbers.add(Theme.label(p.percent() + "%", 12.5f, Font.BOLD, Theme.TEXT_SECONDARY), BorderLayout.EAST);
+
+        JButton learn = Theme.primaryButton(I18n.t("home.learn"));
         learn.addActionListener(e -> onLearn.run());
+        JPanel actions = new JPanel(new BorderLayout());
+        actions.setOpaque(false);
+        actions.add(learn, BorderLayout.EAST);
 
-        for (JLabel l : new JLabel[]{title, level, learned}) {
-            l.setAlignmentX(LEFT_ALIGNMENT);
+        for (JPanel row : new JPanel[]{head, numbers, actions}) {
+            row.setAlignmentX(LEFT_ALIGNMENT);
+            row.setMaximumSize(new Dimension(Integer.MAX_VALUE, row.getPreferredSize().height));
         }
         bar.setAlignmentX(LEFT_ALIGNMENT);
-        learn.setAlignmentX(LEFT_ALIGNMENT);
 
-        add(title);
-        add(Box.createVerticalStrut(4));
-        add(level);
-        add(Box.createVerticalStrut(10));
+        add(head);
+        add(Box.createVerticalStrut(18));
         add(bar);
-        add(Box.createVerticalStrut(4));
-        add(learned);
-        add(Box.createVerticalStrut(12));
-        add(learn);
+        add(Box.createVerticalStrut(8));
+        add(numbers);
+        add(Box.createVerticalStrut(14));
+        add(actions);
     }
 }

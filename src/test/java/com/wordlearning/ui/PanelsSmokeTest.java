@@ -43,4 +43,11 @@ class PanelsSmokeTest {
         var panel = new HomePanel(ctx, d -> {});
         assertEquals(2, countComponents(panel, DirectionCard.class));
     }
+
+    @Test
+    void trophiesPanelShowsElevenCards() {
+        var ctx = AppContext.create(TestSupport.freshDb(), clock, new Random(1));
+        var panel = new TrophiesPanel(ctx);
+        assertEquals(11, countComponents(panel, TrophyCard.class));
+    }
 }

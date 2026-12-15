@@ -2,6 +2,7 @@ package com.wordlearning.ui;
 
 import com.wordlearning.AppContext;
 import com.wordlearning.model.Direction;
+import com.wordlearning.model.trophy.Trophy;
 import com.wordlearning.service.AppListener;
 
 import javax.swing.BorderFactory;
@@ -19,6 +20,7 @@ public class MainFrame extends JFrame implements AppListener {
 
     private final AppContext ctx;
     private final HomePanel homePanel;
+    private final TrophiesPanel trophiesPanel;
 
     /**
      * Створює і показує головне вікно.
@@ -29,10 +31,11 @@ public class MainFrame extends JFrame implements AppListener {
         super(I18n.t("app.title"));
         this.ctx = ctx;
         this.homePanel = new HomePanel(ctx, this::startLearning);
+        this.trophiesPanel = new TrophiesPanel(ctx);
 
         JTabbedPane tabs = new JTabbedPane();
         tabs.addTab(I18n.t("nav.home"), homePanel);
-        tabs.addTab(I18n.t("nav.trophies"), placeholder());
+        tabs.addTab(I18n.t("nav.trophies"), trophiesPanel);
         tabs.addTab(I18n.t("nav.stats"), placeholder());
         tabs.addTab(I18n.t("nav.profile"), placeholder());
         setContentPane(tabs);
@@ -76,6 +79,12 @@ public class MainFrame extends JFrame implements AppListener {
     /** Оновлює всі вкладки за актуальними даними. */
     public void refreshAll() {
         homePanel.refresh();
+        trophiesPanel.refresh();
+    }
+
+    @Override
+    public void onTrophyEarned(Trophy t) {
+        trophiesPanel.refresh();
     }
 
     /**

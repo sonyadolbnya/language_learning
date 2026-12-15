@@ -13,6 +13,7 @@ import com.wordlearning.service.LearningService;
 import com.wordlearning.service.LevelService;
 import com.wordlearning.service.ProfileService;
 import com.wordlearning.service.StatsService;
+import com.wordlearning.service.TrophyService;
 
 import java.time.Clock;
 import java.util.Random;
@@ -32,6 +33,7 @@ public final class AppContext {
     private final LevelService levelService;
     private final StatsService statsService;
     private final LearningService learningService;
+    private final TrophyService trophyService;
 
     private AppContext(Database db, Clock clock, Random random) {
         this.database = db;
@@ -48,6 +50,8 @@ public final class AppContext {
         this.statsService = new StatsService(wordDao, progressDao, sessionDao, directionDao, levelService, clock);
         this.learningService = new LearningService(wordDao, progressDao, sessionDao, levelService, events,
                 new ExerciseFactory(random), clock);
+        this.trophyService = new TrophyService(trophyDao, statsService, clock);
+        this.learningService.setTrophyEvaluator(trophyService::evaluate);
     }
 
     /**
@@ -125,5 +129,10 @@ public final class AppContext {
     /** @return сервіс навчання */
     public LearningService getLearningService() {
         return learningService;
+    }
+
+    /** @return сервіс трофеїв */
+    public TrophyService getTrophyService() {
+        return trophyService;
     }
 }

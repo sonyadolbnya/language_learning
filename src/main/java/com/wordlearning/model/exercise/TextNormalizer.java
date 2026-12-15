@@ -22,7 +22,8 @@ public final class TextNormalizer {
         if (s == null) {
             return "";
         }
-        String r = s.replace('’', '\'').replace('ʼ', '\'').toLowerCase(Locale.ROOT);
+        String r = s.replace('’', '\'').replace('ʼ', '\'').toLowerCase(Locale.ROOT)
+                .replace("œ", "oe").replace("æ", "ae").replace("ß", "ss");
         r = r.trim().replaceAll("\\s+", " ");
         if (lang != Language.UK) {
             r = Normalizer.normalize(r, Normalizer.Form.NFD).replaceAll("\\p{M}", "");

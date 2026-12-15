@@ -42,7 +42,7 @@ public class CsvWordImporter {
         List<Word> words = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(csv, StandardCharsets.UTF_8))) {
             String header = reader.readLine();
-            if (header != null && header.startsWith("﻿")) {
+            if (header != null && header.startsWith("\uFEFF")) {
                 header = header.substring(1);
             }
             if (header == null || !header.trim().equals(HEADER)) {

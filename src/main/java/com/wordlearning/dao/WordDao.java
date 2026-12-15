@@ -38,6 +38,7 @@ public class WordDao {
     public int count() {
         try (PreparedStatement ps = db.connection().prepareStatement("SELECT count(*) FROM words");
              ResultSet rs = ps.executeQuery()) {
+            rs.next();
             return rs.getInt(1);
         } catch (SQLException e) {
             throw new DaoException("Cannot count words", e);

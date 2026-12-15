@@ -33,4 +33,11 @@ class TextNormalizerTest {
         assertFalse(TextNormalizer.matches("   ", "apple", Language.EN));
         assertFalse(TextNormalizer.matches(null, "apple", Language.EN));
     }
+
+    @Test void ligaturesAndEszettAreExpanded() {
+        assertTrue(TextNormalizer.matches("l'oeuf", "l'œuf", Language.FR));
+        assertTrue(TextNormalizer.matches("l'œuf", "l'oeuf", Language.FR));
+        assertTrue(TextNormalizer.matches("strasse", "Straße", Language.DE));
+        assertTrue(TextNormalizer.matches("Straße", "strasse", Language.DE));
+    }
 }

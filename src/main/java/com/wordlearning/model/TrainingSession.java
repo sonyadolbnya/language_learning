@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 
 /** Сесія тренування. */
 public class TrainingSession extends Entity {
-    /** Кількість слів у одній тренуванні. */
+    /** Кількість слів в одному тренуванні. */
     public static final int SIZE = 10;
 
     private final Language language;

@@ -12,7 +12,7 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
 
-/** Поточна (незавершена) тренування: вправи, лічильники та помилки. */
+/** Поточне (незавершене) тренування: вправи, лічильники та помилки. */
 public class ActiveSession {
     private final long sessionId;
     private final Language language;
@@ -24,7 +24,7 @@ public class ActiveSession {
     private int correctCount;
 
     /**
-     * Створює активну тренування.
+     * Створює активне тренування.
      *
      * @param sessionId  ідентифікатор сесії в БД
      * @param language   вивчувана мова

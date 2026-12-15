@@ -46,12 +46,35 @@ final class ViewStyle {
      * @param correctAnswer правильна відповідь
      */
     static void showResult(JLabel label, boolean correct, String correctAnswer) {
+        showResult(label, correct, "train.wrong", correctAnswer);
+    }
+
+    /**
+     * Показує повідомлення про результат, де при помилці правильна відповідь підставляється у текст за ключем.
+     *
+     * @param label         мітка
+     * @param correct       чи відповідь правильна
+     * @param wrongKey      ключ тексту для неправильної відповіді (з одним параметром — правильною відповіддю)
+     * @param correctAnswer правильна відповідь
+     */
+    static void showResult(JLabel label, boolean correct, String wrongKey, String correctAnswer) {
         if (correct) {
             label.setForeground(GOOD);
             label.setText(I18n.t("train.correct"));
         } else {
             label.setForeground(BAD);
-            label.setText(I18n.t("train.wrong", correctAnswer));
+            label.setText(I18n.t(wrongKey, correctAnswer));
         }
+    }
+
+    /**
+     * Показує лише «Правильно!» або «Неправильно» без правильної відповіді (вона вже підсвічена в самій вправі).
+     *
+     * @param label   мітка
+     * @param correct чи відповідь правильна
+     */
+    static void showResultOnly(JLabel label, boolean correct) {
+        label.setForeground(correct ? GOOD : BAD);
+        label.setText(I18n.t(correct ? "train.correct" : "train.wrongShort"));
     }
 }

@@ -46,6 +46,11 @@ public final class SessionResultDialog {
             perfect.setForeground(ViewStyle.GOOD);
             perfect.setAlignmentX(JPanel.LEFT_ALIGNMENT);
             box.add(perfect);
+        } else if (o.result().mistakes().isEmpty()) {
+            JLabel none = new JLabel(I18n.t("result.perfect"));
+            none.setForeground(ViewStyle.GOOD);
+            none.setAlignmentX(JPanel.LEFT_ALIGNMENT);
+            box.add(none);
         } else {
             JLabel head = new JLabel(I18n.t("result.mistakes"));
             head.setFont(head.getFont().deriveFont(Font.BOLD));

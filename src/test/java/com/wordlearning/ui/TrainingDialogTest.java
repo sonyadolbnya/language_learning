@@ -37,4 +37,25 @@ class TrainingDialogTest {
             dialog.dispose();
         }
     }
+
+    @Test
+    void flashcardAnswerAdvancesAutomaticallyOnce() {
+        assumeFalse(GraphicsEnvironment.isHeadless());
+        var clock = Clock.fixed(Instant.parse("2026-12-15T10:00:00Z"), ZoneId.of("UTC"));
+        var ctx = AppContext.create(TestSupport.freshDb(), clock, new Random(1));
+        TestSupport.seed(ctx.getDatabase());
+        ctx.getProfileService().createProfile("Ann", 20, UiLanguage.UK, Language.UK, Language.EN,
+                Set.of(Direction.TRAVEL));
+        var dialog = new TrainingDialog(null, ctx, Direction.TRAVEL, ExerciseType.FLASHCARD);
+        try {
+            var view = (FlashcardView) dialog.currentView();
+            view.flip();
+            view.markKnown();
+            view.markKnown();
+            view.markUnknown();
+            assertEquals(1, dialog.currentIndex());
+        } finally {
+            dialog.dispose();
+        }
+    }
 }

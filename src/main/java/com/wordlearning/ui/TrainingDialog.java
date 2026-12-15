@@ -78,13 +78,19 @@ public class TrainingDialog extends JDialog {
         getRootPane().setDefaultButton(null);
         next.setText(i == total - 1 ? I18n.t("train.finish") : I18n.t("common.next"));
 
-        current = ExerciseViewFactory.create(ex);
-        current.onAnswer(answer -> {
+        ExerciseView view = ExerciseViewFactory.create(ex);
+        current = view;
+        view.onAnswer(answer -> {
             if (answered) {
                 return;
             }
             answered = true;
             boolean correct = ctx.getLearningService().answer(session, ex, answer);
+            progress.setValue(index + 1);
+            if (view.advancesAutomatically()) {
+                advance();
+                return;
+            }
             current.showFeedback(correct, ex.getCorrectAnswer());
             next.setVisible(true);
             next.setEnabled(true);
@@ -123,5 +129,14 @@ public class TrainingDialog extends JDialog {
      */
     int currentIndex() {
         return index;
+    }
+
+    /**
+     * Повертає подання поточної вправи.
+     *
+     * @return поточне подання
+     */
+    ExerciseView currentView() {
+        return current;
     }
 }

@@ -77,7 +77,7 @@ public class MultipleChoiceView implements ExerciseView {
                 highlight(b, ViewStyle.BAD_BG);
             }
         }
-        ViewStyle.showResult(feedback, correct, correctAnswer);
+        ViewStyle.showResultOnly(feedback, correct);
     }
 
     private void highlight(JButton b, java.awt.Color color) {

@@ -26,4 +26,13 @@ public interface ExerciseView {
      * @param correctAnswer правильна відповідь для показу
      */
     void showFeedback(boolean correct, String correctAnswer);
+
+    /**
+     * Показує, чи треба одразу переходити до наступної вправи після відповіді (без відгуку і кнопки «Далі»).
+     *
+     * @return {@code true}, якщо подання саме є самооцінкою і відгуку не потребує
+     */
+    default boolean advancesAutomatically() {
+        return false;
+    }
 }

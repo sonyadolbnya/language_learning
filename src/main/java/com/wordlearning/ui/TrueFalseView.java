@@ -98,7 +98,7 @@ public class TrueFalseView implements ExerciseView {
         if (!correct && chosen != null) {
             highlight(chosen.equals(TrueFalseExercise.TRUE) ? trueFrame : falseFrame, ViewStyle.BAD_BG);
         }
-        ViewStyle.showResult(feedback, correct, correctAnswer);
+        ViewStyle.showResult(feedback, correct, "train.wrongTranslation", correctAnswer);
     }
 
     private void highlight(JPanel frame, Color color) {
